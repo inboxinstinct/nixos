@@ -94,8 +94,14 @@
   services.tailscale = {
     enable = true;
     openFirewall = true; # direct peer-to-peer connections instead of relays
-    extraSetFlags = [ "--ssh" ]; # Tailscale SSH: log in from your devices, no SSH keys
+    # --ssh: Tailscale SSH (log in from your devices, no SSH keys)
+    # --operator: lets adam connect/disconnect without sudo (used by tson and the tray toggle)
+    extraSetFlags = [ "--ssh" "--operator=adam" ];
   };
+  # Spotify: local file sync (TCP 57621) and Spotify Connect device discovery (mDNS, UDP 5353)
+  networking.firewall.allowedTCPPorts = [ 57621 ];
+  networking.firewall.allowedUDPPorts = [ 5353 ];
+
   # systemd-resolved lets Tailscale's MagicDNS (e.g. `ssh adam@nixos`) and NetworkManager share DNS cleanly
   services.resolved.enable = true;
 
@@ -158,6 +164,7 @@
      slack
      discord
      bluebubbles # iMessage via the Mac (BlueBubbles Server)
+     spotify
      zed-editor
 
      # Desktop look: Mac-style layout, own identity

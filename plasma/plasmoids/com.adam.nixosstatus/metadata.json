@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "com.adam.nixosstatus",
+        "Name": "NixOS Status",
+        "Description": "Shows uncommitted, unbuilt, or unpushed changes in ~/nixos; click to rebuild",
+        "Icon": "nix-snowflake",
+        "Authors": [{ "Name": "Adam" }],
+        "Version": "1.0",
+        "License": "MIT"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

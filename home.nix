@@ -1,7 +1,7 @@
 # User-level config for adam, managed by Home Manager.
 # Options: https://home-manager-options.extranix.com
 
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.username = "adam";
@@ -30,7 +30,7 @@
       rebuild = "nh os switch";
       # Tailscale on/off. `down` is remembered, so it stays off across reboots until `tson`.
       tsoff = "sudo tailscale down && sudo systemctl stop tailscaled && echo 'Tailscale off'";
-      tson = "sudo systemctl start tailscaled && sudo tailscale up --ssh && tailscale status";
+      tson = "sudo systemctl start tailscaled && tailscale up --ssh --operator=adam && tailscale status";
       ts = "tailscale status";
     };
     # System info + NixOS logo when a terminal opens (interactive shells only)
@@ -81,6 +81,12 @@
 
   # Breeze with no tile behind dock icons (only the running/active indicator lines)
   home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
+
+  # Custom Plasma widgets. Linked to the repo copy (not the Nix store) so edits apply without a rebuild.
+  home.file.".local/share/plasma/plasmoids/com.adam.tailscaletoggle".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.tailscaletoggle";
+  home.file.".local/share/plasma/plasmoids/com.adam.nixosstatus".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.nixosstatus";
 
   # Auto-load a project's dev shell when you cd into it (needs a .envrc with `use flake`)
   programs.direnv = {
