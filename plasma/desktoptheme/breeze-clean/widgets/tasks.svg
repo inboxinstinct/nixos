@@ -638,17 +638,17 @@
         <path id="path778" class="ColorScheme-ButtonHover" d="m31 18h2v2h-2z" fill="currentColor"/>
         <path id="path780" class="ColorScheme-ButtonHover" d="m34 18v3h-3v-1h2v-2z" fill="currentColor"/>
     </g>
-    <g id="attention-left" transform="matrix(-1 0 0 -1 36 112.99999)" opacity=".35">
+    <g id="attention-left" transform="matrix(-1 0 0 -1 36 112.99999)" opacity="0">
         <path id="path783" class="ColorScheme-NeutralText" d="m31 12h2v13h-2z" fill="currentColor"/>
         <path id="rect4949-9-2-9" class="ColorScheme-NeutralText" d="m33 12h1v13h-1z" fill="currentColor"/>
         <path id="path786" d="m34 12h1v13h-1z" fill="none"/>
     </g>
-    <g id="attention-right" transform="translate(0 75.999993)" opacity=".35">
+    <g id="attention-right" transform="translate(0 75.999993)" opacity="0">
         <path id="path789" class="ColorScheme-NeutralText" d="m31 12h2v13h-2z" fill="currentColor"/>
         <path id="path791" class="ColorScheme-NeutralText" d="m33 12h1v13h-1z" fill="currentColor"/>
         <path id="path793" d="m34 12h1v13h-1z" fill="none"/>
     </g>
-    <g id="attention-center" class="ColorScheme-NeutralText" transform="matrix(.96296296 0 0 1 .185185 83.899994)" fill="currentColor" opacity=".35">
+    <g id="attention-center" class="ColorScheme-NeutralText" transform="matrix(.96296296 0 0 1 .185185 83.899994)" fill="currentColor" opacity="0">
         <path id="path796" class="ColorScheme-NeutralText" d="m5 4.1h27v13h-27z" fill="currentColor"/>
     </g>
     <g id="attention-top" class="ColorScheme-NeutralText" transform="matrix(1 0 0 -1 0 114)" fill="currentColor" opacity=".80">
@@ -663,16 +663,16 @@
         <path id="path808" transform="scale(1,-1)" d="m34-21h1v2h-1z" fill="none"/>
         <path id="path810" class="ColorScheme-NeutralText" d="m31 19h3v2h-3z" fill="currentColor"/>
     </g>
-    <g id="attention-bottom" class="ColorScheme-NeutralText" transform="matrix(-1 0 0 1 36 74.999993)" fill="currentColor" opacity=".35">
+    <g id="attention-bottom" class="ColorScheme-NeutralText" transform="matrix(-1 0 0 1 36 74.999993)" fill="currentColor" opacity="0">
         <path id="path813" transform="scale(1 -1)" d="m5-28h26v2h-26z"/>
         <path id="path815" transform="scale(1 -1)" d="m5-29h26v1h-26z"/>
     </g>
-    <g id="attention-bottomleft" transform="matrix(-1 0 0 1 36 82.999994)" opacity=".35">
+    <g id="attention-bottomleft" transform="matrix(-1 0 0 1 36 82.999994)" opacity="0">
         <path id="path818" transform="scale(1 -1)" d="m34-21h1v3h-1z" fill="none"/>
         <path id="path820" class="ColorScheme-NeutralText" d="m31 18h2v2h-2z" fill="currentColor"/>
         <path id="path822" class="ColorScheme-NeutralText" d="m34 18v3h-3v-1h2v-2z" fill="currentColor"/>
     </g>
-    <g id="attention-bottomright" transform="matrix(0 1 1 0 13 69.999995)" opacity=".35">
+    <g id="attention-bottomright" transform="matrix(0 1 1 0 13 69.999995)" opacity="0">
         <path id="path825" transform="scale(1 -1)" d="m31-22h3v1h-3z" fill="none"/>
         <path id="path827" class="ColorScheme-NeutralText" d="m31 18h2v2h-2z" fill="currentColor"/>
         <path id="path829" class="ColorScheme-NeutralText" d="m34 18v3h-3v-1h2v-2z" fill="currentColor"/>
