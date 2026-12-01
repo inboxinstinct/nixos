@@ -16,6 +16,11 @@
   # Keep /boot from filling up with old generations
   boot.loader.systemd-boot.configurationLimit = 10;
 
+  # Latest kernel: newer amdgpu fixes for RDNA3 (RX 7900) GPU hangs and queue resets.
+  # On 6.18 LTS, CS2 hung the GPU and the per-queue reset failed (2026-12-01).
+  # If a new kernel misbehaves, pick an older generation in the boot menu.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
