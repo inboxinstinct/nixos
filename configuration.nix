@@ -123,7 +123,18 @@
      slack
      discord
      zed-editor
+
+     # Desktop look: Mac-style layout, own identity
+     colloid-icon-theme
+     colloid-gtk-theme
+     apple-cursor
+     kde-rounded-corners
    ];
+
+  fonts.packages = with pkgs; [
+    inter # UI font, close to Apple's San Francisco
+    jetbrains-mono
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
