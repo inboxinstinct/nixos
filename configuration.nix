@@ -121,6 +121,7 @@
      protonup-qt
      google-chrome
      slack
+     discord
      zed-editor
    ];
 
