@@ -10,11 +10,19 @@
       ./hardware-configuration.nix
     ];
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
+  # EFI boot loader: Lanzaboote (a Secure Boot-signing systemd-boot), configured below.
   boot.loader.efi.canTouchEfiVariables = true;
-  # Keep /boot from filling up with old generations
+  # Keep /boot from filling up with old generations (Lanzaboote reuses this limit)
   boot.loader.systemd-boot.configurationLimit = 10;
+
+  # Secure Boot via Lanzaboote (see TODO.md). It replaces the systemd-boot module with a
+  # signing version of it, so systemd-boot itself stays off. Keys live in pkiBundle and
+  # must exist BEFORE the first rebuild: `sudo sbctl create-keys`.
+  boot.loader.systemd-boot.enable = false;
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+  };
 
   # Latest kernel: newer amdgpu fixes for RDNA3 (RX 7900) GPU hangs and queue resets.
   # On 6.18 LTS, CS2 hung the GPU and the per-queue reset failed (2026-12-01).
@@ -162,6 +170,7 @@
      wget
      git
      gh # GitHub CLI
+     sbctl # Secure Boot key management (Lanzaboote)
      nixfmt
      mangohud
      protonup-qt
