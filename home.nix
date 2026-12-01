@@ -87,6 +87,8 @@
     config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.tailscaletoggle";
   home.file.".local/share/plasma/plasmoids/com.adam.nixosstatus".source =
     config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.nixosstatus";
+  home.file.".local/share/plasma/plasmoids/com.adam.separator".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.separator";
 
   # Auto-load a project's dev shell when you cd into it (needs a .envrc with `use flake`)
   programs.direnv = {
