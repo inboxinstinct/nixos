@@ -30,6 +30,24 @@
 
   programs.starship.enable = true;
 
+  programs.ghostty = {
+    enable = true;
+    enableBashIntegration = true;
+    settings = {
+      theme = "Breeze"; # matches KDE Breeze Dark
+      font-family = "JetBrains Mono";
+      font-size = 11;
+      background-opacity = 0.9;
+      background-blur = true;
+      window-decoration = "server"; # use KDE's title bar like other windows
+      window-padding-x = 10;
+      window-padding-y = 8;
+      cursor-style = "bar";
+      copy-on-select = "clipboard";
+      confirm-close-surface = false;
+    };
+  };
+
   # Breeze with no tile behind dock icons (only the running/active indicator lines)
   home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
 
