@@ -90,6 +90,15 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;
 
+  # Tailscale: private network between your devices. Log in once with `sudo tailscale up`.
+  services.tailscale = {
+    enable = true;
+    openFirewall = true; # direct peer-to-peer connections instead of relays
+    extraSetFlags = [ "--ssh" ]; # Tailscale SSH: log in from your devices, no SSH keys
+  };
+  # systemd-resolved lets Tailscale's MagicDNS (e.g. `ssh adam@nixos`) and NetworkManager share DNS cleanly
+  services.resolved.enable = true;
+
   # Remember the sudo password for 15 minutes, shared across all terminals
   security.sudo.extraConfig = ''
     Defaults timestamp_timeout=15
