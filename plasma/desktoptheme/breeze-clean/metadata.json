@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Id": "breeze-clean",
+        "Name": "Breeze Clean",
+        "Description": "Breeze with no tile behind dock icons; keeps the running/active indicator lines",
+        "Authors": [{ "Name": "Adam" }],
+        "Version": "1.0",
+        "License": "LGPL-2.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

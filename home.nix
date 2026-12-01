@@ -30,6 +30,9 @@
 
   programs.starship.enable = true;
 
+  # Breeze with no tile behind dock icons (only the running/active indicator lines)
+  home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
+
   # Auto-load a project's dev shell when you cd into it (needs a .envrc with `use flake`)
   programs.direnv = {
     enable = true;
