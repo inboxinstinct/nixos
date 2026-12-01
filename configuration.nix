@@ -90,6 +90,12 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;
 
+  # Remember the sudo password for 15 minutes, shared across all terminals
+  security.sudo.extraConfig = ''
+    Defaults timestamp_timeout=15
+    Defaults timestamp_type=global
+  '';
+
   # Run Electron apps (Slack, Discord) natively on Wayland: single screen-share picker, sharper text
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
   nix.optimise.automatic = true; # dedupe the store
