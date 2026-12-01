@@ -13,7 +13,8 @@ PlasmoidItem {
     readonly property string statusCmd: "cd " + repo + " && "
         + "u=$(git status --porcelain | wc -l); "
         + "s=$(stat -c %Y /run/current-system); "
-        + "r=$(git log --since=@$s --format=%H -- . ':!*.md' | wc -l); "
+        // plasma/plasmoids and plasma/icons are used live from the repo, so changes there need no rebuild
+        + "r=$(git log --since=@$s --format=%H -- . ':!*.md' ':!plasma/plasmoids' ':!plasma/icons' | wc -l); "
         + "p=$(git rev-list --count @{u}..HEAD 2>/dev/null || echo 0); "
         + "echo $u $r $p"
     readonly property string rebuildCmd: "ghostty --working-directory=" + repo
