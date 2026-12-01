@@ -157,6 +157,7 @@
      google-chrome
      slack
      discord
+     bluebubbles # iMessage via the Mac (BlueBubbles Server)
      zed-editor
 
      # Desktop look: Mac-style layout, own identity
