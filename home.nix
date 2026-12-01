@@ -82,6 +82,26 @@
   # Breeze with no tile behind dock icons (only the running/active indicator lines)
   home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
 
+  # Login autostart. KDE session restore is off (empty session), so only these start, and each
+  # waits until NetworkManager reports the network online; Steam quits if it can't reach its
+  # update servers, which happened when session restore launched it in the first second of login.
+  xdg.configFile."autostart/steam.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Steam
+    Icon=steam
+    Exec=sh -c 'nm-online -q -t 60; exec steam -silent'
+    X-KDE-AutostartPhase=2
+  '';
+  xdg.configFile."autostart/discord.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Discord
+    Icon=discord
+    Exec=sh -c 'nm-online -q -t 60; exec Discord --start-minimized'
+    X-KDE-AutostartPhase=2
+  '';
+
   # Custom Plasma widgets. Linked to the repo copy (not the Nix store) so edits apply without a rebuild.
   home.file.".local/share/plasma/plasmoids/com.adam.tailscaletoggle".source =
     config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.tailscaletoggle";
