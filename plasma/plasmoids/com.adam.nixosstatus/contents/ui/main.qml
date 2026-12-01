@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
@@ -24,7 +25,7 @@ PlasmoidItem {
     // Most important first: needs rebuild > uncommitted > unpushed > all good
     readonly property string level: unbuilt > 0 ? "rebuild" : uncommitted > 0 ? "dirty" : unpushed > 0 ? "unpushed" : "clean"
 
-    preferredRepresentation: compactRepresentation
+    preferredRepresentation: fullRepresentation
     toolTipMainText: "NixOS config"
     toolTipSubText: {
         var lines = []
@@ -54,7 +55,9 @@ PlasmoidItem {
 
     Timer { interval: 10000; running: true; repeat: true; triggeredOnStart: true; onTriggered: exec.connectSource(root.statusCmd) }
 
-    compactRepresentation: MouseArea {
+    fullRepresentation: MouseArea {
+        Layout.minimumWidth: Kirigami.Units.iconSizes.small
+        Layout.preferredWidth: Math.max(Kirigami.Units.iconSizes.small, height)
         hoverEnabled: true
         onClicked: exec.connectSource(root.rebuildCmd)
 

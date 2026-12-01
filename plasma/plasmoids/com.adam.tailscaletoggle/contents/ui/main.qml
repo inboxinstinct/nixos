@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
@@ -14,7 +15,7 @@ PlasmoidItem {
     readonly property string downCmd: "tailscale down"
     readonly property string startDaemonCmd: "ghostty -e bash -ic 'tson; read -p \"Press Enter to close\"'"
 
-    preferredRepresentation: compactRepresentation
+    preferredRepresentation: fullRepresentation
     toolTipMainText: "Tailscale"
     toolTipSubText: ({
         running: "Connected. Click to disconnect.",
@@ -55,7 +56,9 @@ PlasmoidItem {
 
     Timer { interval: 5000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refresh() }
 
-    compactRepresentation: MouseArea {
+    fullRepresentation: MouseArea {
+        Layout.minimumWidth: Kirigami.Units.iconSizes.small
+        Layout.preferredWidth: Math.max(Kirigami.Units.iconSizes.small, height)
         hoverEnabled: true
         onClicked: root.toggle()
 

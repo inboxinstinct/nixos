@@ -6,7 +6,9 @@
         "Icon": "network-vpn",
         "Authors": [{ "Name": "Adam" }],
         "Version": "1.0",
-        "License": "MIT"
+        "License": "MIT",
+        "Category": "System Information",
+        "FormFactors": ["desktop"]
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"
