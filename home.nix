@@ -51,46 +51,17 @@
     settings.theme_background = false;
   };
 
+  # Tokyo Night prompt: starship's official preset, NixOS logo in place of the Apple one
   programs.starship = {
     enable = true;
-    settings = {
-      add_newline = true;
-      format = "$os$directory$git_branch$git_status$nix_shell$cmd_duration$line_break$character";
-      os = {
-        disabled = false;
-        style = "bold blue";
-        symbols.NixOS = " ";
-      };
-      directory = {
-        style = "bold cyan";
-        truncation_length = 3;
-        truncate_to_repo = true;
-      };
-      git_branch = {
-        symbol = " ";
-        style = "bold purple";
-      };
-      git_status.style = "bold yellow";
-      nix_shell = {
-        symbol = " ";
-        format = "via [$symbol$state]($style) ";
-      };
-      cmd_duration = {
-        min_time = 2000;
-        format = "took [$duration]($style) ";
-      };
-      character = {
-        success_symbol = "[❯](bold green)";
-        error_symbol = "[❯](bold red)";
-      };
-    };
+    settings = builtins.fromTOML (builtins.readFile ./terminal/starship-tokyo-night.toml);
   };
 
   programs.ghostty = {
     enable = true;
     enableBashIntegration = true;
     settings = {
-      theme = "Breeze"; # matches KDE Breeze Dark
+      theme = "TokyoNight"; # matches the Tokyo Night prompt
       font-family = "JetBrains Mono";
       font-size = 11;
       background-opacity = 0.9;
