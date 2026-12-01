@@ -1,0 +1,41 @@
+# User-level config for adam, managed by Home Manager.
+# Options: https://home-manager-options.extranix.com
+
+{ pkgs, ... }:
+
+{
+  home.username = "adam";
+  home.homeDirectory = "/home/adam";
+
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "Adam";
+      user.email = "166318471+inboxinstinct@users.noreply.github.com";
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      # Use gh for GitHub auth (replaces the store path gh wrote into ~/.gitconfig)
+      credential."https://github.com".helper = [ "" "!${pkgs.gh}/bin/gh auth git-credential" ];
+      credential."https://gist.github.com".helper = [ "" "!${pkgs.gh}/bin/gh auth git-credential" ];
+    };
+  };
+
+  programs.bash = {
+    enable = true;
+    shellAliases = {
+      ll = "ls -lah";
+      rebuild = "nh os switch";
+    };
+  };
+
+  programs.starship.enable = true;
+
+  # Auto-load a project's dev shell when you cd into it (needs a .envrc with `use flake`)
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
+  # Same rule as system.stateVersion: don't change after first install.
+  home.stateVersion = "26.05";
+}

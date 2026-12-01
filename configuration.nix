@@ -13,6 +13,8 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  # Keep /boot from filling up with old generations
+  boot.loader.systemd-boot.configurationLimit = 10;
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -87,10 +89,21 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;
+  nix.optimise.automatic = true; # dedupe the store
+
+  # nh: nicer rebuilds (`nh os switch`) and weekly cleanup of old generations
+  programs.nh = {
+    enable = true;
+    flake = "/home/adam/nixos";
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 7d --keep 5";
+  };
 
   # Install
   programs.firefox.enable = true;
   programs.steam.enable = true;
+  programs.gamemode.enable = true;
+  services.lact.enable = true; # AMD GPU fan curves / monitoring
   programs.claude-desktop.enable = true;
 
   # Allow unfree packages
@@ -103,6 +116,9 @@
      wget
      git
      gh # GitHub CLI
+     nixfmt
+     mangohud
+     protonup-qt
      google-chrome
      slack
      zed-editor
