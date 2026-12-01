@@ -89,6 +89,9 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;
+
+  # Run Electron apps (Slack, Discord) natively on Wayland: single screen-share picker, sharper text
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
   nix.optimise.automatic = true; # dedupe the store
 
   # nh: nicer rebuilds (`nh os switch`) and weekly cleanup of old generations
