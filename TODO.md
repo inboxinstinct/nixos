@@ -6,8 +6,11 @@ Goal: turn Secure Boot back on (Windows 11 wants it) with NixOS still booting.
 Uses [Lanzaboote](https://github.com/nix-community/lanzaboote) (v1.2.0 as of 2026-11-30).
 Board: ASUS ROG Strix B650E-F. Windows is on `nvme0n1` with its own ESP; NixOS is on `nvme1n1`.
 
-**Before starting:** have the Windows BitLocker recovery key
-(Windows settings, or account.microsoft.com/devicerecoverykey). Windows will likely ask for it once.
+**BitLocker:** not in use (checked 2026-12-01: all Windows partitions are plain NTFS, none encrypted),
+so no recovery key is needed. But Windows 11 can auto-enable *Device encryption* once Secure Boot
+and TPM are on and you're signed in with a Microsoft account. After step 5, check
+Settings → Privacy & security → Device encryption in Windows. If it turned on, turn it off or save
+the recovery key (account.microsoft.com/devicerecoverykey) before changing firmware settings again.
 
 1. **Config:** add the flake input `github:nix-community/lanzaboote/v1.2.0`
    (with `inputs.nixpkgs.follows = "nixpkgs"`), the module
@@ -24,7 +27,7 @@ Board: ASUS ROG Strix B650E-F. Windows is on `nvme0n1` with its own ESP; NixOS i
 4. **In NixOS:** `sudo sbctl enroll-keys --microsoft`.
    `--microsoft` is required: the Windows bootloader and GPU option ROM are Microsoft-signed.
 5. **Reboot** and check that `bootctl status` shows `Secure Boot: enabled (user)`.
-   Boot Windows once and enter the BitLocker key if asked.
+   Boot Windows once to confirm it still starts, then do the Device encryption check above.
 
 ## Switching between Windows and NixOS
 
