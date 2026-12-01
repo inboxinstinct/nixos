@@ -38,7 +38,17 @@
             (final: prev:
               let unstable = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system};
               in {
-                wine-latest = unstable.wineWow64Packages.unstable; # Wine dev release (11.21)
+                # Wine dev release, built from source: nixos-unstable's 11.21 package pointed at
+                # the official 11.22 tarball (same Gecko 2.47.4 / Mono 11.3.0 add-ons as 11.21).
+                # To go back to the prebuilt package: wine-latest = unstable.wineWow64Packages.unstable;
+                wine-latest = unstable.wineWow64Packages.unstable.overrideAttrs (old: rec {
+                  version = "11.22";
+                  name = "wine-wow64-${version}";
+                  src = prev.fetchurl {
+                    url = "https://dl.winehq.org/wine/source/11.x/wine-${version}.tar.xz";
+                    hash = "sha256-8XLpwb5z6GIFferh8OA86VkZmGxd+KGOHAgpw0hjye4=";
+                  };
+                });
                 winetricks-latest = unstable.winetricks;
               })
           ];
