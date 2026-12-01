@@ -99,6 +99,23 @@
     clean.extraArgs = "--keep-since 7d --keep 5";
   };
 
+  # Ctrl + mouse buttons for virtual desktops. keyd shares Ctrl state between the
+  # keyboards and the G703 because they're in one config; plain buttons are untouched.
+  # Emergency exit if input ever breaks: hold Backspace+Escape+Enter.
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" "m:046d:4086" ]; # all keyboards + Logitech G703
+      settings.control = {
+        mouse1 = "C-M-left"; # Ctrl+Mouse4: desktop left
+        mouse2 = "C-M-right"; # Ctrl+Mouse5: desktop right
+        mouseback = "C-M-left";
+        mouseforward = "C-M-right";
+        middlemouse = "M-g"; # Ctrl+Middle: Grid View (all desktops)
+      };
+    };
+  };
+
   # Install
   programs.firefox.enable = true;
   programs.steam.enable = true;
