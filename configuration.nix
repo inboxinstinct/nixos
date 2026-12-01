@@ -159,6 +159,7 @@
   programs.gamemode.enable = true;
   services.lact.enable = true; # AMD GPU fan curves / monitoring
   programs.claude-desktop.enable = true;
+  programs.codexDesktopLinux.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

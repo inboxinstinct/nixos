@@ -14,14 +14,20 @@
       url = "github:poeck/claude-desktop-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Codex/ChatGPT desktop: wraps OpenAI's official Linux .deb, pinned by hash
+    codex-desktop-linux = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, lanzaboote, claude-desktop-nix-flake, ... }: {
+  outputs = { nixpkgs, home-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";   # aarch64-linux on ARM
       modules = [
         ./configuration.nix
         claude-desktop-nix-flake.nixosModules.default
+        codex-desktop-linux.nixosModules.default
         home-manager.nixosModules.home-manager
         lanzaboote.nixosModules.lanzaboote
         {
