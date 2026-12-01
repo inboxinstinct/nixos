@@ -2,6 +2,10 @@
 
 ## Secure Boot with Lanzaboote
 
+**Status: DONE 2026-12-01.** Secure Boot enforced (user mode), booting via lanzastub 1.2.0; DBX intact (21,532 bytes).
+Keys in /var/lib/sbctl. Enrolled with `--microsoft` (2011 + 2023 Microsoft CAs). Remaining: Windows check (D1–D2 below).
+Note: `sbctl enroll-keys` needed `chattr -i` on the KEK and db efivars first.
+
 Goal: turn Secure Boot back on (Windows 11 wants it) with NixOS still booting.
 Uses [Lanzaboote](https://github.com/nix-community/lanzaboote) (v1.2.0 as of 2026-11-30).
 Board: ASUS ROG Strix B650E-F. Windows is on `nvme0n1` with its own ESP; NixOS is on `nvme1n1`.
