@@ -129,6 +129,7 @@
      colloid-gtk-theme
      apple-cursor
      kde-rounded-corners
+     application-title-bar # active app name in the top bar
    ];
 
   fonts.packages = with pkgs; [
