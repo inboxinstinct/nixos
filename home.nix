@@ -28,6 +28,10 @@
       tree = "eza --tree --icons";
       cat = "bat --paging=never";
       rebuild = "nh os switch";
+      # Tailscale on/off. `down` is remembered, so it stays off across reboots until `tson`.
+      tsoff = "sudo tailscale down && sudo systemctl stop tailscaled && echo 'Tailscale off'";
+      tson = "sudo systemctl start tailscaled && sudo tailscale up --ssh && tailscale status";
+      ts = "tailscale status";
     };
     # System info + NixOS logo when a terminal opens (interactive shells only)
     initExtra = ''
