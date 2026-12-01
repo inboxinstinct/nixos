@@ -51,10 +51,10 @@
     settings.theme_background = false;
   };
 
-  # Tokyo Night prompt: starship's official preset, NixOS logo in place of the Apple one
+  # Prompt: Tokyo Night colors as separate pills that only show when relevant
   programs.starship = {
     enable = true;
-    settings = builtins.fromTOML (builtins.readFile ./terminal/starship-tokyo-night.toml);
+    settings = builtins.fromTOML (builtins.readFile ./terminal/starship.toml);
   };
 
   programs.ghostty = {

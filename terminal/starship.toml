@@ -1,0 +1,50 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Rounded "pills" in Tokyo Night colors; each pill only renders when its module has content.
+format = """
+[](#a3aed2)[ ](bg:#a3aed2 fg:#090c0c)[](#a3aed2) \
+$directory\
+$git_branch\
+$git_status\
+$nodejs\
+$rust\
+$golang\
+$python\
+$nix_shell\
+$cmd_duration\
+\n$character"""
+
+[directory]
+format = "[](#769ff0)[ $path ](bg:#769ff0 fg:#e3e5e5)[](#769ff0) "
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+format = "[](#394260)[ $symbol $branch ](bg:#394260 fg:#769ff0)"
+
+[git_status]
+format = "[($all_status$ahead_behind )](bg:#394260 fg:#769ff0)[](#394260) "
+
+[nodejs]
+format = "[](#212736)[ $symbol($version) ](bg:#212736 fg:#769ff0)[](#212736) "
+
+[rust]
+format = "[](#212736)[ $symbol($version) ](bg:#212736 fg:#769ff0)[](#212736) "
+
+[golang]
+format = "[](#212736)[ $symbol($version) ](bg:#212736 fg:#769ff0)[](#212736) "
+
+[python]
+format = "[](#212736)[ $symbol($version) ](bg:#212736 fg:#769ff0)[](#212736) "
+
+[nix_shell]
+format = "[](#212736)[  $state ](bg:#212736 fg:#7dcfff)[](#212736) "
+
+[cmd_duration]
+min_time = 2000
+format = "[took $duration](fg:#565f89) "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
