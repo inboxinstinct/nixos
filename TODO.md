@@ -1,0 +1,35 @@
+# TODO
+
+## Secure Boot with Lanzaboote
+
+Goal: turn Secure Boot back on (Windows 11 wants it) with NixOS still booting.
+Uses [Lanzaboote](https://github.com/nix-community/lanzaboote) (v1.2.0 as of 2026-11-30).
+Board: ASUS ROG Strix B650E-F. Windows is on `nvme0n1` with its own ESP; NixOS is on `nvme1n1`.
+
+**Before starting:** have the Windows BitLocker recovery key
+(Windows settings, or account.microsoft.com/devicerecoverykey). Windows will likely ask for it once.
+
+1. **Config:** add the flake input `github:nix-community/lanzaboote/v1.2.0`
+   (with `inputs.nixpkgs.follows = "nixpkgs"`), the module
+   `lanzaboote.nixosModules.lanzaboote`, `pkgs.sbctl`, then:
+   ```nix
+   boot.loader.systemd-boot.enable = lib.mkForce false;
+   boot.lanzaboote = { enable = true; pkiBundle = "/var/lib/sbctl"; };
+   ```
+2. **Before rebuilding:** `sudo sbctl create-keys`, then `rebuild`, then
+   `sudo sbctl verify` (unsigned `kernel-*` files are expected).
+3. **BIOS:** Boot → Secure Boot → Key Management → delete **only the Platform Key (PK)**.
+   Do NOT "clear all keys" (that wipes the dbx revocation list).
+   Set OS Type to "Windows UEFI mode".
+4. **In NixOS:** `sudo sbctl enroll-keys --microsoft`.
+   `--microsoft` is required: the Windows bootloader and GPU option ROM are Microsoft-signed.
+5. **Reboot** and check that `bootctl status` shows `Secure Boot: enabled (user)`.
+   Boot Windows once and enter the BitLocker key if asked.
+
+## Switching between Windows and NixOS
+
+- With Secure Boot on, the systemd-boot `windows` entry (which uses the EDK2 UEFI shell)
+  won't work because the shell is unsigned.
+- Plan: put NixOS first in the BIOS boot order, press **F8** at power-on to pick Windows.
+- Optional: a `reboot-windows` command (`efibootmgr --bootnext <Windows entry>`) to restart
+  straight into Windows once.
