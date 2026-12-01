@@ -1,6 +1,8 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";  # match your nixos-version, or nixos-unstable
+    # Rolling channel, used only for packages we want newer than 26.05 (see overlay below)
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -21,7 +23,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, ... }: {
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";   # aarch64-linux on ARM
       modules = [
@@ -30,6 +32,17 @@
         codex-desktop-linux.nixosModules.default
         home-manager.nixosModules.home-manager
         lanzaboote.nixosModules.lanzaboote
+        {
+          # Newer packages from nixos-unstable, without moving the whole system off 26.05
+          nixpkgs.overlays = [
+            (final: prev:
+              let unstable = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system};
+              in {
+                wine-latest = unstable.wineWow64Packages.unstable; # Wine dev release (11.21)
+                winetricks-latest = unstable.winetricks;
+              })
+          ];
+        }
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;

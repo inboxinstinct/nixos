@@ -175,6 +175,8 @@
      nixfmt
      mangohud
      protonup-qt
+     wine-latest # Wine 11.21 from nixos-unstable (64-bit WoW64, runs 32-bit apps too)
+     winetricks-latest
      google-chrome
      slack
      discord
