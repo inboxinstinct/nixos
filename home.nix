@@ -61,10 +61,10 @@
     enable = true;
     enableBashIntegration = true;
     settings = {
-      theme = "TokyoNight"; # matches the Tokyo Night prompt
+      theme = "GitHub Dark Default"; # dark, code-editor look
       font-family = "JetBrains Mono";
       font-size = 11;
-      background-opacity = 0.9;
+      background-opacity = 0.96;
       background-blur = true;
       window-decoration = "server"; # use KDE's title bar like other windows
       window-padding-x = 10;
