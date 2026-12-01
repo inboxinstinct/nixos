@@ -175,6 +175,7 @@
      nixfmt
      mangohud
      protonup-qt
+     mission-center # Task Manager-style system monitor (CPU, GPU, RAM, disks, network)
      wine-latest # Wine 11.22 built from source (64-bit WoW64, runs 32-bit apps too)
      winetricks-latest
      google-chrome
