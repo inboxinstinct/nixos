@@ -31,6 +31,13 @@
     # Start every login with a clean desktop; Steam and Discord autostart from home.nix instead.
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
+    # Password only at the SDDM login after boot: single-user machine at home, so the lock
+    # screen after idle or sleep was just friction. Meta+L still locks on demand.
+    kscreenlocker = {
+      autoLock = false;
+      lockOnResume = false;
+    };
+
     # Ctrl+Meta+G is the keyd target for Ctrl+middle-click (see configuration.nix). Keeping
     # Ctrl in the output means keyd never has to release the held Ctrl, which raced with
     # KWin and made the click work only sometimes.
