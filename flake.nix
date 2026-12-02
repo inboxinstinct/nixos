@@ -27,9 +27,15 @@
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Bubbles: my iMessage client for the Mac's BlueBubbles Server. Private repo, so git+https
+    # (fetched with git's gh credential helper from home.nix) rather than github:, which needs a token.
+    bubbles = {
+      url = "git+https://github.com/inboxinstinct/bubbles?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, ... }: {
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, bubbles, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";   # aarch64-linux on ARM
       modules = [
@@ -57,6 +63,7 @@
                 });
                 winetricks-latest = unstable.winetricks;
               })
+            (final: prev: { bubbles = bubbles.packages.${prev.stdenv.hostPlatform.system}.default; })
           ];
         }
         {

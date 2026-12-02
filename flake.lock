@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "bubbles": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796221611,
+        "narHash": "sha256-LXU8DhXFzotjQiw6UxmIMkdgp4LfmV/28wGORMpMIdY=",
+        "ref": "main",
+        "rev": "cee421cd90aea445d98942d5edbd3a5adb3872ce",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://github.com/inboxinstinct/bubbles"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://github.com/inboxinstinct/bubbles"
+      }
+    },
     "claude-desktop-nix-flake": {
       "inputs": {
         "nixpkgs": [
@@ -214,6 +235,7 @@
     },
     "root": {
       "inputs": {
+        "bubbles": "bubbles",
         "claude-desktop-nix-flake": "claude-desktop-nix-flake",
         "codex-desktop-linux": "codex-desktop-linux",
         "home-manager": "home-manager",

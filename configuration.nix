@@ -208,7 +208,7 @@
      google-chrome
      slack
      discord
-     bluebubbles # iMessage via the Mac (BlueBubbles Server)
+     bubbles # iMessage via the Mac's BlueBubbles Server, over Tailscale (flake input)
      spotify
      zed-editor
      sublime-merge # git GUI
