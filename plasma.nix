@@ -31,6 +31,11 @@
     # Start every login with a clean desktop; Steam and Discord autostart from home.nix instead.
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
+    # Ctrl+Meta+G is the keyd target for Ctrl+middle-click (see configuration.nix). Keeping
+    # Ctrl in the output means keyd never has to release the held Ctrl, which raced with
+    # KWin and made the click work only sometimes.
+    shortcuts.kwin."Grid View" = [ "Meta+G" "Ctrl+Meta+G" ];
+
     kwin.virtualDesktops = {
       number = 3;
       rows = 1;

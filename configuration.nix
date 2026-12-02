@@ -159,7 +159,9 @@
         mouse2 = "C-M-right"; # Ctrl+Mouse5: desktop right
         mouseback = "C-M-left";
         mouseforward = "C-M-right";
-        middlemouse = "M-g"; # Ctrl+Middle: Grid View (all desktops)
+        # Ctrl+Middle: Grid View (all desktops). Emits Ctrl+Meta+G, bound in plasma.nix, rather
+        # than Meta+G: dropping the held Ctrl to send Meta+G raced with KWin and often missed.
+        middlemouse = "C-M-g";
       };
     };
   };
