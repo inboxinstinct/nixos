@@ -1,7 +1,7 @@
 # User-level config for adam, managed by Home Manager.
 # Options: https://home-manager-options.extranix.com
 
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [ ./plasma.nix ]; # KDE Plasma desktop, managed by plasma-manager
@@ -81,25 +81,40 @@
     };
   };
 
-  # Login autostart. KDE session restore is off (empty session), so only these start. Each waits
-  # for the network (Steam quits if it can't reach its update servers) and for the system tray
-  # (Discord segfaulted starting minimized before plasmashell had registered the tray host).
-  xdg.configFile."autostart/steam.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=Steam
-    Icon=steam
-    Exec=sh -c 'nm-online -q -t 60; timeout 60 sh -c "until busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1; do sleep 1; done"; exec steam -silent'
-    X-KDE-AutostartPhase=2
-  '';
-  xdg.configFile."autostart/discord.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=Discord
-    Icon=discord
-    Exec=sh -c 'nm-online -q -t 60; timeout 60 sh -c "until busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1; do sleep 1; done"; exec Discord --start-minimized'
-    X-KDE-AutostartPhase=2
-  '';
+  # Login autostart. KDE session restore is off (empty session), so only these start, each
+  # through start-after-session:
+  # - the network must be up: Steam quits if it can't reach its update servers;
+  # - plasmashell's tray *host* must be registered: Discord segfaulted 1 s after starting
+  #   minimized at login. The StatusNotifierWatcher name alone isn't enough; kded registers it
+  #   before plasmashell exists, so wait for IsStatusNotifierHostRegistered instead.
+  xdg.configFile =
+    let
+      startAfterSession = pkgs.writeShellApplication {
+        name = "start-after-session";
+        runtimeInputs = [ pkgs.networkmanager pkgs.systemd pkgs.coreutils ];
+        text = ''
+          nm-online -q -t 60 || true
+          for _ in $(seq 60); do
+            [ "$(busctl --user get-property org.kde.StatusNotifierWatcher /StatusNotifierWatcher \
+                org.kde.StatusNotifierWatcher IsStatusNotifierHostRegistered 2>/dev/null)" = "b true" ] && break
+            sleep 1
+          done
+          exec "$@"
+        '';
+      };
+      autostart = name: icon: command: {
+        "autostart/${lib.toLower name}.desktop".text = ''
+          [Desktop Entry]
+          Type=Application
+          Name=${name}
+          Icon=${icon}
+          Exec=${lib.getExe startAfterSession} ${command}
+          X-KDE-AutostartPhase=2
+        '';
+      };
+    in
+    autostart "Steam" "steam" "steam -silent"
+    // autostart "Discord" "discord" "Discord --start-minimized";
 
   # Auto-load a project's dev shell when you cd into it (needs a .envrc with `use flake`)
   programs.direnv = {
