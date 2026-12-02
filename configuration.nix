@@ -65,6 +65,17 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  # No DrKonqi (KDE's crash reporter). It's a required Plasma package, so mask its units
+  # instead: popups for harmless crashes (Discord and PipeWire at logout, Claude Desktop's
+  # `plasmashell --version` probe), a login-time replay of every old crash, a crash loop of
+  # its own during logout, and uploads to KDE. systemd-coredump still records every crash
+  # (`coredumpctl list`). The coredump cleanup timer stays enabled.
+  systemd.services."drkonqi-coredump-processor@".enable = false;
+  systemd.user.sockets.drkonqi-coredump-launcher.enable = false;
+  systemd.user.services.drkonqi-coredump-pickup.enable = false;
+  systemd.user.paths.drkonqi-sentry-postman.enable = false;
+  systemd.user.timers.drkonqi-sentry-postman.enable = false;
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
