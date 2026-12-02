@@ -91,7 +91,9 @@
       window-padding-x = 10;
       window-padding-y = 8;
       cursor-style = "bar";
-      copy-on-select = "clipboard";
+      # Not "clipboard": right-click selects the word under the pointer (for the context
+      # menu), and with "clipboard" that overwrote the system clipboard on every right-click.
+      copy-on-select = true;
       confirm-close-surface = false;
     };
   };
