@@ -45,53 +45,108 @@
     ];
 
     panels = [
-      # Top bar: active app name, global menu, tray, clock
+      # Menu bar: active app (icon + name), its global menu, tray, clock.
+      # Solid over maximized windows, translucent otherwise.
       {
         location = "top";
         height = 32;
         floating = false;
+        opacity = "adaptive";
         widgets = [
           {
             applicationTitleBar = {
-              layout.elements = [ "windowTitle" ];
+              layout.elements = [ "windowIcon" "windowTitle" ];
               windowTitle = {
                 source = "appName";
                 hideEmptyTitle = true;
                 undefinedWindowTitle = "Desktop";
                 font.bold = true;
-                margins = { left = 12; right = 8; };
+                margins = { left = 6; right = 8; };
               };
             };
           }
-          "org.kde.plasma.appmenu"
-          "org.kde.plasma.panelspacer"
-          "org.kde.plasma.systemtray"
+          { appMenu = { }; }
+          { panelSpacer.expanding = true; }
+          {
+            systemTray = {
+              icons = {
+                spacing = "medium";
+                scaleToFit = false; # keep tray icons at 22px in the 32px bar
+              };
+              items = {
+                # Everyday status stays in the bar, alongside app icons (Discord, Steam, Claude…)
+                shown = [
+                  "org.kde.plasma.mediacontroller"
+                  "org.kde.plasma.volume"
+                  "org.kde.plasma.networkmanagement"
+                  "org.kde.plasma.notifications"
+                ];
+                # Desktop PC: no battery or panel backlight; the rest is rarely needed.
+                # Still one click away in the tray popup.
+                hidden = [
+                  "org.kde.plasma.battery"
+                  "org.kde.plasma.brightness"
+                  "org.kde.plasma.clipboard"
+                  "org.kde.plasma.keyboardlayout"
+                  "org.kde.plasma.manage-inputmethod"
+                  "org.kde.plasma.printmanager"
+                  "org.kde.plasma.weather"
+                  "org.kde.kscreen"
+                ];
+              };
+            };
+          }
           {
             digitalClock = {
-              date.enable = false;
+              date.enable = false; # date is in the tooltip and calendar popup
               time.format = "12h";
+              calendar.firstDayOfWeek = "sunday";
             };
           }
         ];
       }
 
-      # Dock: app grid launcher and pinned/running apps
+      # Dock: app launcher and pinned/running apps, macOS-style.
+      # Moves out of the way when a window would cover it; returns when there's room.
       {
         location = "bottom";
         height = 52;
         floating = true;
         lengthMode = "fit";
         alignment = "center";
+        hiding = "dodgewindows";
+        opacity = "translucent";
         widgets = [
-          { kickoff.icon = "applications-all-symbolic"; }
           {
-            iconTasks.launchers = [
-              "applications:systemsettings.desktop"
-              "preferred://filemanager"
-              "applications:com.mitchellh.ghostty.desktop"
-              "applications:io.missioncenter.MissionCenter.desktop"
-              "preferred://browser"
-            ];
+            kickoff = {
+              icon = "applications-all-symbolic";
+              sortAlphabetically = true;
+            };
+          }
+          {
+            iconTasks = {
+              launchers = [
+                "applications:systemsettings.desktop"
+                "preferred://filemanager"
+                "applications:com.mitchellh.ghostty.desktop"
+                "applications:io.missioncenter.MissionCenter.desktop"
+                "preferred://browser"
+              ];
+              appearance = {
+                showTooltips = true;
+                highlightWindows = true; # hovering a task highlights its window
+                indicateAudioStreams = true; # speaker badge on apps playing sound
+                iconSpacing = "medium";
+              };
+              behavior = {
+                grouping.method = "byProgramName";
+                middleClickAction = "newInstance";
+                wheel.switchBetweenTasks = false; # no accidental window cycling when scrolling
+                # One dock across all 3 virtual desktops, like macOS
+                showTasks.onlyInCurrentDesktop = false;
+                unhideOnAttentionNeeded = true; # pop the dodging dock up when an app needs you
+              };
+            };
           }
         ];
       }
