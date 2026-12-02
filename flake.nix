@@ -7,6 +7,12 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Declarative KDE Plasma settings (plasma.nix). No release tags upstream; locked in flake.lock.
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     # Secure Boot for NixOS (see TODO.md). Pinned to a release tag.
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
@@ -23,7 +29,7 @@
     };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, ... }: {
+  outputs = { nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, lanzaboote, claude-desktop-nix-flake, codex-desktop-linux, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";   # aarch64-linux on ARM
       modules = [
@@ -56,6 +62,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
           # Existing dotfiles in the way get renamed instead of failing the switch
           home-manager.backupFileExtension = "hm-backup";
           home-manager.users.adam = import ./home.nix;

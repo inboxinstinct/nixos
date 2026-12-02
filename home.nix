@@ -1,9 +1,11 @@
 # User-level config for adam, managed by Home Manager.
 # Options: https://home-manager-options.extranix.com
 
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
+  imports = [ ./plasma.nix ]; # KDE Plasma desktop, managed by plasma-manager
+
   home.username = "adam";
   home.homeDirectory = "/home/adam";
 
@@ -79,9 +81,6 @@
     };
   };
 
-  # Breeze with no tile behind dock icons (only the running/active indicator lines)
-  home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
-
   # Login autostart. KDE session restore is off (empty session), so only these start, and each
   # waits until NetworkManager reports the network online; Steam quits if it can't reach its
   # update servers, which happened when session restore launched it in the first second of login.
@@ -101,14 +100,6 @@
     Exec=sh -c 'nm-online -q -t 60; exec Discord --start-minimized'
     X-KDE-AutostartPhase=2
   '';
-
-  # Custom Plasma widgets. Linked to the repo copy (not the Nix store) so edits apply without a rebuild.
-  home.file.".local/share/plasma/plasmoids/com.adam.tailscaletoggle".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.tailscaletoggle";
-  home.file.".local/share/plasma/plasmoids/com.adam.nixosstatus".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.nixosstatus";
-  home.file.".local/share/plasma/plasmoids/com.adam.separator".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/adam/nixos/plasma/plasmoids/com.adam.separator";
 
   # Auto-load a project's dev shell when you cd into it (needs a .envrc with `use flake`)
   programs.direnv = {
