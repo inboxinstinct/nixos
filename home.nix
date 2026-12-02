@@ -95,6 +95,10 @@
       # menu), and with "clipboard" that overwrote the system clipboard on every right-click.
       copy-on-select = true;
       confirm-close-surface = false;
+      # Big enough for the fastfetch shown at shell start (logo + 30 lines, ~120 columns) and
+      # the prompt; the default size scrolled the top of the logo off and cut the info lines.
+      window-width = 122;
+      window-height = 36;
     };
   };
 
