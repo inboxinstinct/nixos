@@ -122,6 +122,17 @@
     # --operator: lets adam connect/disconnect without sudo (used by tson and the tray toggle)
     extraSetFlags = [ "--ssh" "--operator=adam" ];
   };
+  # Sunshine: stream this desktop to Moonlight on the Mac (hardware-encoded, low latency)
+  services.sunshine = {
+    enable = true;
+    capSysAdmin = true; # KMS capture, the only capture method that works on Plasma Wayland
+    autoStart = true;
+  };
+  # Sunshine's ports (base 47989) only on the tailnet; `openFirewall` would open them on every interface
+  networking.firewall.interfaces.tailscale0 = {
+    allowedTCPPorts = [ 47984 47989 47990 48010 ];
+    allowedUDPPorts = [ 47998 47999 48000 48002 48010 ];
+  };
   # Spotify: local file sync (TCP 57621) and Spotify Connect device discovery (mDNS, UDP 5353)
   networking.firewall.allowedTCPPorts = [ 57621 ];
   networking.firewall.allowedUDPPorts = [ 5353 ];
@@ -198,6 +209,8 @@
      spotify
      zed-editor
      sublime-merge # git GUI
+     moonlight-qt # view the Mac when it runs Sunshine
+     kdePackages.krdc # view the Mac over its built-in Screen Sharing (VNC)
 
      # Desktop look: Mac-style layout, own identity
      colloid-icon-theme
