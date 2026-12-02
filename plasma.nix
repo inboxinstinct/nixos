@@ -5,11 +5,25 @@
 # changed in System Settings. Panels are the exception: they're rebuilt from this
 # file whenever it changes, so edit panels here rather than in the GUI.
 
-{ ... }:
+{ config, lib, ... }:
 
 {
-  # Breeze with no tile behind dock icons (only the running/active indicator lines)
-  home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
+  home.file = {
+    # Breeze with no tile behind dock icons (only the running/active indicator lines)
+    ".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
+  }
+  # No DrKonqi crash popups or uploads to KDE. It reacted to harmless crashes (PipeWire and
+  # Discord at logout, Claude Desktop's `plasmashell --version` probe) and crash-looped itself
+  # during logout. Masking = symlinking the unit to /dev/null. systemd-coredump still records
+  # every crash, so `coredumpctl list` keeps working for debugging.
+  // lib.genAttrs
+    (map (unit: ".config/systemd/user/${unit}") [
+      "drkonqi-coredump-launcher.socket" # crash dialog the moment something crashes
+      "drkonqi-coredump-pickup.service" # re-reports crashes from the last session at login
+      "drkonqi-sentry-postman.path" # uploads crash reports to KDE
+      "drkonqi-sentry-postman.timer"
+    ])
+    (_: { source = config.lib.file.mkOutOfStoreSymlink "/dev/null"; });
 
   programs.plasma = {
     enable = true;

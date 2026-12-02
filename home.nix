@@ -81,15 +81,15 @@
     };
   };
 
-  # Login autostart. KDE session restore is off (empty session), so only these start, and each
-  # waits until NetworkManager reports the network online; Steam quits if it can't reach its
-  # update servers, which happened when session restore launched it in the first second of login.
+  # Login autostart. KDE session restore is off (empty session), so only these start. Each waits
+  # for the network (Steam quits if it can't reach its update servers) and for the system tray
+  # (Discord segfaulted starting minimized before plasmashell had registered the tray host).
   xdg.configFile."autostart/steam.desktop".text = ''
     [Desktop Entry]
     Type=Application
     Name=Steam
     Icon=steam
-    Exec=sh -c 'nm-online -q -t 60; exec steam -silent'
+    Exec=sh -c 'nm-online -q -t 60; timeout 60 sh -c "until busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1; do sleep 1; done"; exec steam -silent'
     X-KDE-AutostartPhase=2
   '';
   xdg.configFile."autostart/discord.desktop".text = ''
@@ -97,7 +97,7 @@
     Type=Application
     Name=Discord
     Icon=discord
-    Exec=sh -c 'nm-online -q -t 60; exec Discord --start-minimized'
+    Exec=sh -c 'nm-online -q -t 60; timeout 60 sh -c "until busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1; do sleep 1; done"; exec Discord --start-minimized'
     X-KDE-AutostartPhase=2
   '';
 
