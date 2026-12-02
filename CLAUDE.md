@@ -1,0 +1,49 @@
+# Working on this NixOS config
+
+Adam's single-host NixOS flake (`nixosConfigurations.nixos`), KDE Plasma 6 on Wayland.
+`/etc/nixos` is a symlink to this repo. Private GitHub repo `inboxinstinct/nixos`, branch `main`.
+
+## Rules (from Adam, standing)
+
+1. **Be as idiomatic as possible, and work like a Nix power user.** Every change to this
+   machine goes through the Nix config: NixOS options, Home Manager options, or plasma-manager
+   options, in that order of preference. Raw files (`home.file`, `xdg.configFile`) only when no
+   module option exists. No imperative changes (`kwriteconfig6`, Plasma scripting,
+   `systemctl enable`, `nix-env`, hand-placed files) except as a throwaway experiment that is
+   then written into the config and verified.
+2. **Read the source before writing config.** Look up option names and semantics in the module
+   source or option docs (nixpkgs, Home Manager, plasma-manager, the upstream project) and
+   study a working upstream example. Don't guess names, groups, or conventions.
+3. **Record every mistake** in the log below, with the lesson, so it isn't repeated.
+
+## How changes are made here
+
+- Files: `flake.nix` (inputs, overlays), `configuration.nix` (system), `home.nix` (user
+  shell/apps), `plasma.nix` (KDE desktop via plasma-manager). Keep that split.
+- New flake inputs get `inputs.nixpkgs.follows = "nixpkgs"` (and `home-manager.follows`
+  where relevant). Pin to a release tag when upstream has them.
+- Comments explain *why* (the problem a setting solves), not what.
+- Workflow: edit, `nix flake lock` if inputs changed, then `git add -A`, then
+  `nix build .#nixosConfigurations.nixos.config.system.build.toplevel --no-link` (test build),
+  then commit. Adam runs `rebuild` (`nh os switch`) because sudo needs his password.
+  Push only when Adam asks or has approved the change working.
+- A test build proves the config evaluates, not that it works. Verify behaviour after the
+  switch (logs, `coredumpctl`, cropped screenshots).
+- Panels are owned by plasma-manager: change them in `plasma.nix`, never in the GUI or by script.
+
+## Mistake log
+
+| Mistake | Lesson |
+|---|---|
+| Set the same attribute twice in one file (`boot.loader.systemd-boot.enable`, `home.file`), which fails evaluation | One definition per attribute per file: merge into a single attrset (`//` or one `{ }`). `mkForce` is for overriding another module, not your own file. |
+| Hand-placed a symlink where Home Manager later managed the same path, and the `home-manager-adam` unit failed ("would be clobbered") | Never create files in `$HOME` that HM will own. Let HM create them; for live-editable files use `config.lib.file.mkOutOfStoreSymlink`. |
+| `git add` before `nix flake lock`, committing a stale `flake.lock` | Lock first, then stage, then build, then commit. Check `git status` is clean afterwards. |
+| Panel widget UI in `compactRepresentation` with `preferredRepresentation: compactRepresentation`: rendered nothing, and I guessed through several fixes | Panel button widgets put their UI in `fullRepresentation` with `preferredRepresentation: fullRepresentation` (like Show Desktop). Find a working upstream widget first, then debug with `console.log` and `QT_LOGGING_RULES`, not guesses. |
+| Wrote widget config to the `General` group when `application-title-bar` reads `Appearance` | Check the widget's `contents/config/main.xml` for its groups and keys. |
+| Nerd Font icons pasted through the editor came out as plain spaces | Insert private-use glyphs as raw UTF-8 bytes (`printf '\xef\x8c\x93'`) and verify with `od -c`. |
+| Complex `sed` substitutions silently matched nothing | Use the Edit tool for anything with quotes or special characters, and confirm the change landed. |
+| Took full-screen screenshots that captured private windows (Discord DMs) | Screenshot only the region needed (crop immediately) and delete the full capture. Never grab the active window blind. |
+| Autostart waited only for the network: Discord segfaulted starting minimized before plasmashell's tray existed | Tray apps at login wait for `org.kde.StatusNotifierWatcher` on the session bus as well as the network. |
+| Gave Steam UI steps from memory ("Enable Steam Play for all titles") that no longer exist | Verify current UI or behaviour before giving steps; say when unsure. |
+| Referred to disks by `/dev/nvme0n1` names, which swapped between boots | Identify disks by label, UUID, or model (`/dev/disk/by-*`), never by kernel name. |
+| Assumed a single network wait covered login ordering, and relied on KDE session restore launching apps | Declare autostart in the config (`xdg.configFile."autostart/…"`) with explicit readiness waits; session restore is off. |
