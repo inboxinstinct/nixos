@@ -27,6 +27,8 @@ Adam's single-host NixOS flake (`nixosConfigurations.nixos`), KDE Plasma 6 on Wa
   `nix build .#nixosConfigurations.nixos.config.system.build.toplevel --no-link` (test build),
   then commit. Adam runs `rebuild` (`nh os switch`) because sudo needs his password.
   Push only when Adam asks or has approved the change working.
+- No `Co-Authored-By` or other Claude attribution in commits or PRs (also turned off in
+  `.claude/settings.json`). Commits are Adam's.
 - A test build proves the config evaluates, not that it works. Verify behaviour after the
   switch (logs, `coredumpctl`, cropped screenshots).
 - Panels are owned by plasma-manager: change them in `plasma.nix`, never in the GUI or by script.
