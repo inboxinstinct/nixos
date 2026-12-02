@@ -195,6 +195,7 @@
      bluebubbles # iMessage via the Mac (BlueBubbles Server)
      spotify
      zed-editor
+     sublime-merge # git GUI
 
      # Desktop look: Mac-style layout, own identity
      colloid-icon-theme
