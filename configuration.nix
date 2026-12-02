@@ -38,6 +38,9 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  # Wake from sleep/off with a magic packet (Moonlight's "Wake PC" on the Mac). LAN only: the
+  # broadcast doesn't cross Tailscale. Applied via a systemd .link file, which NetworkManager leaves alone.
+  networking.interfaces.eno1.wakeOnLan.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/New_York";
