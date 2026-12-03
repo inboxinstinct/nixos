@@ -276,22 +276,21 @@
      slack
      discord
      bubbles # iMessage via the Mac's BlueBubbles Server, over Tailscale (flake input)
-     # `mac-audio on|off|status`: the Roc bridge (roc-mac above) plus the Mac's roc-vad devices,
-     # so the Mac only shows "PC headphones"/"PC mic" while the bridge is actually running.
+     # `mac-audio on|off|status`: toggles only the Roc bridge (roc-mac above). The Mac's
+     # "PC headphones"/"PC mic" stay enabled: `roc-vad device enable/disable` hung its driver inside
+     # coreaudiod, and idle devices just carry silence. Status asks the Mac with a hard timeout.
      # Full roc-vad path because macOS's non-interactive SSH PATH lacks /usr/local/bin.
      (writeShellApplication {
        name = "mac-audio";
-       runtimeInputs = [ systemd openssh ];
+       runtimeInputs = [ systemd openssh coreutils ];
        text = ''
-         onmac() { ssh -o ConnectTimeout=5 mac "$@"; }
-         macdevs() {
-           onmac "/usr/local/bin/roc-vad device $1 --uid roc-pc-headphones >/dev/null; /usr/local/bin/roc-vad device $1 --uid roc-pc-mic >/dev/null" \
-             || echo "Couldn't reach the Mac; its Roc devices are unchanged" >&2
-         }
          case "''${1:-status}" in
-           on) systemctl --user start roc-mac && macdevs enable && echo "Mac audio bridge on" ;;
-           off) systemctl --user stop roc-mac; macdevs disable; echo "Mac audio bridge off" ;;
-           status) systemctl --user is-active roc-mac || true; onmac /usr/local/bin/roc-vad device list || true ;;
+           on) systemctl --user start roc-mac && echo "Mac audio bridge on" ;;
+           off) systemctl --user stop roc-mac && echo "Mac audio bridge off" ;;
+           status)
+             echo "bridge: $(systemctl --user is-active roc-mac || true)"
+             timeout 10 ssh -o ConnectTimeout=5 mac /usr/local/bin/roc-vad device list \
+               || echo "Mac: unreachable, or its roc-vad driver isn't responding" >&2 ;;
            *) echo "usage: mac-audio on|off|status" >&2; exit 1 ;;
          esac
        '';
