@@ -5,11 +5,9 @@
 # changed in System Settings. Panels are the exception: they're rebuilt from this
 # file whenever it changes, so edit panels here rather than in the GUI.
 
-{ ... }:
-
 {
   # Breeze with no tile behind dock icons (only the running/active indicator lines)
-  home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./plasma/desktoptheme/breeze-clean;
+  home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./desktoptheme/breeze-clean;
 
   programs.plasma = {
     enable = true;
@@ -24,11 +22,17 @@
     };
 
     fonts = {
-      general = { family = "Inter"; pointSize = 10; };
-      fixedWidth = { family = "JetBrains Mono"; pointSize = 10; };
+      general = {
+        family = "Inter";
+        pointSize = 10;
+      };
+      fixedWidth = {
+        family = "JetBrains Mono";
+        pointSize = 10;
+      };
     };
 
-    # Start every login with a clean desktop; Steam and Discord autostart from home.nix instead.
+    # Start every login with a clean desktop; Steam and Discord autostart from ../autostart.nix instead.
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
     # Password only at the SDDM login after boot: single-user machine at home, so the lock
@@ -42,10 +46,13 @@
     # resume or otherwise, leaving the screen stuck dim. Display-off and sleep still apply.
     powerdevil.AC.dimDisplay.enable = false;
 
-    # Ctrl+Meta+G is the keyd target for Ctrl+middle-click (see configuration.nix). Keeping
+    # Ctrl+Meta+G is the keyd target for Ctrl+middle-click (see modules/nixos/keyd.nix). Keeping
     # Ctrl in the output means keyd never has to release the held Ctrl, which raced with
     # KWin and made the click work only sometimes.
-    shortcuts.kwin."Grid View" = [ "Meta+G" "Ctrl+Meta+G" ];
+    shortcuts.kwin."Grid View" = [
+      "Meta+G"
+      "Ctrl+Meta+G"
+    ];
 
     kwin.virtualDesktops = {
       number = 3;
@@ -55,9 +62,24 @@
     # Raw mouse input: flat acceleration. keyd re-emits the G703 as "keyd virtual pointer",
     # which is the device KDE actually moves the cursor with.
     input.mice = [
-      { name = "keyd virtual pointer"; vendorId = "0fac"; productId = "1ade"; accelerationProfile = "none"; }
-      { name = "Logitech G703 LS"; vendorId = "046d"; productId = "4086"; accelerationProfile = "none"; }
-      { name = "Logitech K830"; vendorId = "046d"; productId = "404c"; accelerationProfile = "none"; }
+      {
+        name = "keyd virtual pointer";
+        vendorId = "0fac";
+        productId = "1ade";
+        accelerationProfile = "none";
+      }
+      {
+        name = "Logitech G703 LS";
+        vendorId = "046d";
+        productId = "4086";
+        accelerationProfile = "none";
+      }
+      {
+        name = "Logitech K830";
+        vendorId = "046d";
+        productId = "404c";
+        accelerationProfile = "none";
+      }
     ];
 
     panels = [
@@ -71,13 +93,19 @@
         widgets = [
           {
             applicationTitleBar = {
-              layout.elements = [ "windowIcon" "windowTitle" ];
+              layout.elements = [
+                "windowIcon"
+                "windowTitle"
+              ];
               windowTitle = {
                 source = "appName";
                 hideEmptyTitle = true;
                 undefinedWindowTitle = "Desktop";
                 font.bold = true;
-                margins = { left = 6; right = 8; };
+                margins = {
+                  left = 6;
+                  right = 8;
+                };
               };
             };
           }

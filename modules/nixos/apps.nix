@@ -1,0 +1,34 @@
+# Desktop applications and base CLI tools, system-wide.
+{ inputs, pkgs, ... }:
+
+{
+  imports = [
+    inputs.claude-desktop-nix-flake.nixosModules.default
+    inputs.codex-desktop-linux.nixosModules.default
+  ];
+
+  programs.firefox.enable = true;
+  programs.claude-desktop.enable = true;
+  programs.codexDesktopLinux.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    vim
+    wget
+    git
+    gh # GitHub CLI
+    mission-center # Task Manager-style system monitor (CPU, GPU, RAM, disks, network)
+    google-chrome
+    slack
+    # 26.05's Discord 1.0.159 hardcodes libopenh264-2.5.1, but its auto-updated core
+    # module downloads 2.7.0, so H.264 streams from others never decode (black screen).
+    # 1.0.168 expects 2.7.0 and pins its modules in the store, so they can't drift again.
+    unstable.discord
+    # iMessage via the Mac's BlueBubbles Server, over Tailscale (private flake input)
+    inputs.bubbles.packages.${pkgs.stdenv.hostPlatform.system}.default
+    spotify
+    zed-editor
+    sublime-merge # git GUI
+    moonlight-qt # view the Mac when it runs Sunshine
+    kdePackages.krdc # view the Mac over its built-in Screen Sharing (VNC)
+  ];
+}
