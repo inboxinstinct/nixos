@@ -5,6 +5,8 @@
 # changed in System Settings. Panels are the exception: they're rebuilt from this
 # file whenever it changes, so edit panels here rather than in the GUI.
 
+{ pkgs, ... }:
+
 {
   # Breeze with no tile behind dock icons (only the running/active indicator lines)
   home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./desktoptheme/breeze-clean;
@@ -15,10 +17,15 @@
     workspace = {
       lookAndFeel = "org.kde.breezedark.desktop";
       colorScheme = "BreezeDark";
-      theme = "breeze-clean"; # Plasma style, from ./plasma/desktoptheme
+      theme = "breeze-clean"; # Plasma style, from ./desktoptheme
       iconTheme = "Colloid-Dark";
       cursor.theme = "macOS";
-      wallpaper = ./wallpapers/wallhaven-966vqw.jpg;
+      # Fetched at build time rather than committed: it's someone else's image from
+      # wallhaven, so the public repo links to it instead of redistributing it.
+      wallpaper = pkgs.fetchurl {
+        url = "https://w.wallhaven.cc/full/96/wallhaven-966vqw.jpg";
+        hash = "sha256-o43nRL7oogISckU4gj4WUaObyo7aC2njoye454Dwjkc=";
+      };
     };
 
     fonts = {
