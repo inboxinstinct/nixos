@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Exception: home/adam/plasma/desktoptheme/breeze-clean/ is a modified copy of KDE's
-Breeze Plasma theme and stays under its license, LGPL-2.0-or-later (see COPYING.LGPL
-in that directory).

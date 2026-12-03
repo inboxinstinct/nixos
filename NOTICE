@@ -1,0 +1,4 @@
+The configuration in this repository is MIT-licensed (see LICENSE), except:
+
+home/adam/plasma/desktoptheme/breeze-clean/ is a modified copy of KDE's Breeze Plasma
+theme and stays under its license, LGPL-2.0-or-later (see COPYING.LGPL in that directory).
