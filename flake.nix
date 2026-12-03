@@ -48,7 +48,12 @@
           # Newer packages from nixos-unstable, without moving the whole system off 26.05
           nixpkgs.overlays = [
             (final: prev:
-              let unstable = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system};
+              # Imported rather than legacyPackages so unfree packages (Discord) evaluate under
+              # the system's nixpkgs.config.allowUnfree.
+              let unstable = import nixpkgs-unstable {
+                inherit (prev.stdenv.hostPlatform) system;
+                inherit (prev) config;
+              };
               in {
                 # Wine dev release, built from source: nixos-unstable's 11.21 package pointed at
                 # the official 11.22 tarball (same Gecko 2.47.4 / Mono 11.3.0 add-ons as 11.21).
@@ -62,6 +67,10 @@
                   };
                 });
                 winetricks-latest = unstable.winetricks;
+                # 26.05's Discord 1.0.159 hardcodes libopenh264-2.5.1, but its auto-updated core
+                # module downloads 2.7.0, so H.264 streams from others never decode (black screen).
+                # 1.0.168 expects 2.7.0 and pins its modules in the store, so they can't drift again.
+                discord = unstable.discord;
               })
             (final: prev: { bubbles = bubbles.packages.${prev.stdenv.hostPlatform.system}.default; })
           ];
