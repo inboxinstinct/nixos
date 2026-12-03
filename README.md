@@ -15,6 +15,8 @@ My desktop, described in Nix. Everything on this machine, from the boot loader t
 icons, comes from this flake. The rule is simple: if it can be declared, it's declared here.
 Only secrets and one-time logins (Secure Boot keys, Tailscale) are set up by hand.
 
+![The desktop: top bar, floating dock, and Ghostty running fastfetch](docs/screenshot.webp)
+
 ## Highlights
 
 - **Mac-style Plasma, fully declarative.** A top bar with the active app's name and global
