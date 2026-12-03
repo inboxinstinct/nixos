@@ -7,18 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796221611,
-        "narHash": "sha256-ld0fvtbmbTc8z1+9EFHxQCpvAZPwPjG4jk+dwb9crQs=",
-        "ref": "main",
-        "rev": "ebb63c0827c0a566d1475798ceae8afd2a9c9f7a",
-        "revCount": 3,
-        "type": "git",
-        "url": "https://github.com/inboxinstinct/bubbles"
+        "lastModified": 1796340827,
+        "narHash": "sha256-8XOMois1XvbW+ZkEcP+cqMHAe9Ns6+ziHQIFpD96a5c=",
+        "owner": "inboxinstinct",
+        "repo": "bubbles",
+        "rev": "29a076553871abeffaa89706c77af05631c40192",
+        "type": "github"
       },
       "original": {
-        "ref": "main",
-        "type": "git",
-        "url": "https://github.com/inboxinstinct/bubbles"
+        "owner": "inboxinstinct",
+        "repo": "bubbles",
+        "type": "github"
       }
     },
     "claude-desktop-nix-flake": {

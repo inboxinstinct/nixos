@@ -29,10 +29,9 @@
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Bubbles: my iMessage client for the Mac's BlueBubbles Server. Private repo, so git+https
-    # (fetched with git's gh credential helper from home/adam/git.nix) rather than github:, which needs a token.
+    # Bubbles: my iMessage client for the Mac's BlueBubbles Server (github.com/inboxinstinct/bubbles)
     bubbles = {
-      url = "git+https://github.com/inboxinstinct/bubbles?ref=main";
+      url = "github:inboxinstinct/bubbles";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

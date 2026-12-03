@@ -23,7 +23,7 @@
     # module downloads 2.7.0, so H.264 streams from others never decode (black screen).
     # 1.0.168 expects 2.7.0 and pins its modules in the store, so they can't drift again.
     unstable.discord
-    # iMessage via the Mac's BlueBubbles Server, over Tailscale (private flake input)
+    # iMessage via the Mac's BlueBubbles Server, over Tailscale (flake input)
     inputs.bubbles.packages.${pkgs.stdenv.hostPlatform.system}.default
     spotify
     zed-editor
