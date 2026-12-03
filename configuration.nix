@@ -148,7 +148,11 @@
     requires = [ "pipewire.service" ];
     after = [ "pipewire.service" ];
     partOf = [ "pipewire.service" ];
-    serviceConfig.ExecStart = "${config.services.pipewire.package}/bin/pipewire -c ${conf}";
+    # Block sleep while running: PowerDevil's 15-minute idle suspend doesn't count audio as activity,
+    # so a call on the Mac would go silent mid-call. PowerDevil honours logind sleep blocks;
+    # display-off still happens.
+    serviceConfig.ExecStart = "${config.systemd.package}/bin/systemd-inhibit --what=sleep --who=roc-mac"
+      + " --why='Mac audio bridge is on' ${config.services.pipewire.package}/bin/pipewire -c ${conf}";
     # No wantedBy: off until `mac-audio on`
   };
 
