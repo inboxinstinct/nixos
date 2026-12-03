@@ -29,8 +29,6 @@ Only secrets and one-time logins (Secure Boot keys, Tailscale) are set up by han
   Tailscale interface.
 - **Ctrl + mouse buttons switch virtual desktops**, using keyd ([`keyd.nix`](modules/nixos/keyd.nix)).
 - **Local LLMs.** Ollama on ROCm, with models pulled declaratively.
-- **Login that works on the first try.** Steam and Discord autostart only once the network and
-  the tray are up ([`autostart.nix`](home/adam/autostart.nix)). The crash-reporter popups are off.
 
 ## Layout
 
