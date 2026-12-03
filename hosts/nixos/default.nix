@@ -1,4 +1,4 @@
-# This machine: AMD desktop (ASUS ROG Strix B650E-F, RX 7900 XTX), dual-boots Windows on
+# This machine: AMD desktop (ASUS ROG Strix B650E-F, RX 7900 XT), dual-boots Windows on
 # another NVMe disk. Only hardware- and machine-specific settings live here; everything
 # else is a feature module from ../../modules/nixos.
 { inputs, pkgs, ... }:
