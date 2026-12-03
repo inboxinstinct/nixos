@@ -38,6 +38,10 @@
       lockOnResume = false;
     };
 
+    # PowerDevil's idle dim (KWin output dimming to 30%) wasn't lifted on activity, after
+    # resume or otherwise, leaving the screen stuck dim. Display-off and sleep still apply.
+    powerdevil.AC.dimDisplay.enable = false;
+
     # Ctrl+Meta+G is the keyd target for Ctrl+middle-click (see configuration.nix). Keeping
     # Ctrl in the output means keyd never has to release the held Ctrl, which raced with
     # KWin and made the click work only sometimes.
