@@ -100,6 +100,58 @@
     # jack.enable = true;
   };
 
+  # Mac call audio bridge: hear the Mac's calls on this PC's headphones and talk through this PC's mic.
+  # Roc streams over UDP with FEC (SSH/TCP would add jitter); the Mac side is roc-vad's virtual devices.
+  # A separate PipeWire client instance rather than pipewire.conf.d, so `mac-audio on|off` can start
+  # and stop it without restarting the audio server. Ports and encoding (44.1k stereo, rs8m) are the
+  # defaults on both ends.
+  systemd.user.services.roc-mac = let
+    macIp = "100.x.y.z"; # adams-macbook-pro on the tailnet
+    conf = (pkgs.formats.json { }).generate "roc-mac.conf" {
+      "context.spa-libs" = {
+        "audio.convert.*" = "audioconvert/libspa-audioconvert";
+        "support.*" = "support/libspa-support";
+      };
+      "context.modules" = [
+        { name = "libpipewire-module-rt"; flags = [ "ifexists" "nofail" ]; }
+        { name = "libpipewire-module-protocol-native"; }
+        { name = "libpipewire-module-client-node"; }
+        { name = "libpipewire-module-adapter"; }
+        # Mac's call audio in; its playback stream autoconnects to the default sink (headphones)
+        { name = "libpipewire-module-roc-source";
+          args = {
+            "local.ip" = "0.0.0.0";
+            "sess.latency.msec" = 100; # 200 default; the tailnet path is direct (~10 ms)
+            "source.props" = { "node.name" = "roc-from-mac"; "node.description" = "Mac call audio"; };
+          };
+        }
+        # Sink that streams to the Mac's virtual mic
+        { name = "libpipewire-module-roc-sink";
+          args = {
+            "remote.ip" = macIp;
+            "sink.props" = { "node.name" = "roc-to-mac"; "node.description" = "Mac mic (Roc)"; };
+          };
+        }
+        # roc-sink doesn't autoconnect to anything, so feed it the default mic
+        { name = "libpipewire-module-loopback";
+          args = {
+            "node.description" = "Mic to Mac";
+            "audio.position" = [ "FL" "FR" ];
+            "capture.props" = { "node.name" = "roc-mic-capture"; };
+            "playback.props" = { "node.name" = "roc-mic-playback"; "target.object" = "roc-to-mac"; "node.dont-reconnect" = true; };
+          };
+        }
+      ];
+    };
+  in {
+    description = "Roc audio bridge to the Mac (call audio in, mic out)";
+    requires = [ "pipewire.service" ];
+    after = [ "pipewire.service" ];
+    partOf = [ "pipewire.service" ];
+    serviceConfig.ExecStart = "${config.services.pipewire.package}/bin/pipewire -c ${conf}";
+    # No wantedBy: off until `mac-audio on`
+  };
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
@@ -131,10 +183,11 @@
     capSysAdmin = true; # KMS capture, the only capture method that works on Plasma Wayland
     autoStart = true;
   };
-  # Sunshine's ports (base 47989) only on the tailnet; `openFirewall` would open them on every interface
+  # Tailnet-only ports: Sunshine (base 47989; `openFirewall` would open them on every interface)
+  # and the Roc receiver for the Mac audio bridge (source, repair, control)
   networking.firewall.interfaces.tailscale0 = {
     allowedTCPPorts = [ 47984 47989 47990 48010 ];
-    allowedUDPPorts = [ 47998 47999 48000 48002 48010 ];
+    allowedUDPPorts = [ 47998 47999 48000 48002 48010 10001 10002 10003 ];
   };
   # Spotify: local file sync (TCP 57621) and Spotify Connect device discovery (mDNS, UDP 5353)
   networking.firewall.allowedTCPPorts = [ 57621 ];
@@ -219,6 +272,26 @@
      slack
      discord
      bubbles # iMessage via the Mac's BlueBubbles Server, over Tailscale (flake input)
+     # `mac-audio on|off|status`: the Roc bridge (roc-mac above) plus the Mac's roc-vad devices,
+     # so the Mac only shows "PC headphones"/"PC mic" while the bridge is actually running.
+     # Full roc-vad path because macOS's non-interactive SSH PATH lacks /usr/local/bin.
+     (writeShellApplication {
+       name = "mac-audio";
+       runtimeInputs = [ systemd openssh ];
+       text = ''
+         onmac() { ssh -o ConnectTimeout=5 mac "$@"; }
+         macdevs() {
+           onmac "/usr/local/bin/roc-vad device $1 --uid roc-pc-headphones >/dev/null; /usr/local/bin/roc-vad device $1 --uid roc-pc-mic >/dev/null" \
+             || echo "Couldn't reach the Mac; its Roc devices are unchanged" >&2
+         }
+         case "''${1:-status}" in
+           on) systemctl --user start roc-mac && macdevs enable && echo "Mac audio bridge on" ;;
+           off) systemctl --user stop roc-mac; macdevs disable; echo "Mac audio bridge off" ;;
+           status) systemctl --user is-active roc-mac || true; onmac /usr/local/bin/roc-vad device list || true ;;
+           *) echo "usage: mac-audio on|off|status" >&2; exit 1 ;;
+         esac
+       '';
+     })
      spotify
      zed-editor
      sublime-merge # git GUI
