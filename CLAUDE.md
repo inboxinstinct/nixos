@@ -2,7 +2,9 @@
 
 Adam's single-host NixOS flake (`nixosConfigurations.nixos`), KDE Plasma 6 on Wayland,
 Home Manager as a NixOS module, plasma-manager for the desktop, Lanzaboote for Secure Boot.
-`/etc/nixos` is a symlink to this repo. Private GitHub repo `inboxinstinct/nixos`, branch `main`.
+`/etc/nixos` is a symlink to this repo. **Public** GitHub repo `inboxinstinct/nixos` (MIT),
+branch `main`. Everything committed is published: no secrets, IPs, real emails or other
+personal details, and no third-party files we can't redistribute (fetch them by URL + hash).
 `AGENTS.md` is a symlink to this file, for other coding agents (Codex).
 
 ## Rules (from Adam, standing)
