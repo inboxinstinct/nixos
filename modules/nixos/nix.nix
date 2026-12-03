@@ -10,6 +10,10 @@
   ];
   nix.optimise.automatic = true; # dedupe the store
 
+  # Flakes only. nixosSystem already pins `nixpkgs` in the registry and NIX_PATH to this
+  # flake's input; the installer's root channel was a second, unmanaged nixpkgs.
+  nix.channel.enable = false;
+
   # nh: nicer rebuilds (`nh os switch`) and weekly cleanup of old generations
   programs.nh = {
     enable = true;
