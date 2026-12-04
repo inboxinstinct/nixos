@@ -66,6 +66,12 @@
       rows = 1;
     };
 
+    # Focus stealing prevention Medium (default Low). Low activates every new window, so the
+    # Disks & Devices popup took focus from a fullscreen game when a USB hub reset. Medium
+    # only activates windows backed by recent user input (an activation token).
+    # No plasma-manager option for it; checked kwin.kcfg (Windows/FocusStealingPreventionLevel).
+    configFile.kwinrc.Windows.FocusStealingPreventionLevel = 2;
+
     # Raw mouse input: flat acceleration. keyd re-emits the G703 as "keyd virtual pointer",
     # which is the device KDE actually moves the cursor with.
     input.mice = [
