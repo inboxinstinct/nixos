@@ -66,9 +66,10 @@
       rows = 1;
     };
 
-    # Focus stealing prevention Medium (default Low). Low activates every new window, so the
-    # Disks & Devices popup took focus from a fullscreen game when a USB hub reset. Medium
-    # only activates windows backed by recent user input (an activation token).
+    # Focus stealing prevention Medium (default Low). Low activates every new window; Medium
+    # only activates app windows backed by recent user input (an activation token). It can't
+    # stop plasmashell: KWin hands privileged clients tokens stamped with the latest input
+    # (xdgactivationv1.cpp), so Plasma's own popups are handled per widget (devicenotifier).
     # No plasma-manager option for it; checked kwin.kcfg (Windows/FocusStealingPreventionLevel).
     configFile.kwinrc.Windows.FocusStealingPreventionLevel = 2;
 
