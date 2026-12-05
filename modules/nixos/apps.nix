@@ -30,5 +30,8 @@
     sublime-merge # git GUI
     moonlight-qt # view the Mac when it runs Sunshine
     kdePackages.krdc # view the Mac over its built-in Screen Sharing (VNC)
+    # Video editor. Its installer is fetched from Blackmagic at build time (unfree, not
+    # cached). It renders on the GPU through OpenCL: see hardware.amdgpu.opencl in the host.
+    davinci-resolve
   ];
 }

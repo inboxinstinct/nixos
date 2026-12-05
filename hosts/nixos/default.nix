@@ -30,6 +30,10 @@
   # If a new kernel misbehaves, pick an older generation in the boot menu.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # ROCm OpenCL ICD for the RX 7900. DaVinci Resolve has no GPU path on Linux without
+  # OpenCL (or CUDA), and refuses to start with "Unsupported GPU Processing Mode".
+  hardware.amdgpu.opencl.enable = true;
+
   # Tailscale MagicDNS and `ssh adam@nixos` depend on this name.
   networking.hostName = "nixos";
   # Wake from sleep/off with a magic packet (Moonlight's "Wake PC" on the Mac). LAN only: the
