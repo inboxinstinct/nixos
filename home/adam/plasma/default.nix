@@ -73,6 +73,20 @@
     # No plasma-manager option for it; checked kwin.kcfg (Windows/FocusStealingPreventionLevel).
     configFile.kwinrc.Windows.FocusStealingPreventionLevel = 2;
 
+    # DaVinci Resolve opens maximized and asks for no title bar (_KDE_NET_WM_WINDOW_TYPE_OVERRIDE),
+    # so there's nothing to grab to move or restore it. Forcing noborder off makes KWin
+    # decorate it anyway (rules.cpp checkDecorationPolicy -> DecorationPolicy::Server).
+    window-rules = [
+      {
+        description = "DaVinci Resolve: always give it a title bar";
+        match.window-class = "resolve resolve";
+        apply.noborder = {
+          value = false;
+          apply = "force";
+        };
+      }
+    ];
+
     # Raw mouse input: flat acceleration. keyd re-emits the G703 as "keyd virtual pointer",
     # which is the device KDE actually moves the cursor with.
     input.mice = [
