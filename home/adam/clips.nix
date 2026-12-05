@@ -1,5 +1,5 @@
 # Game clips, like AMD Adrenaline's Instant Replay on Windows: gpu-screen-recorder keeps the
-# last 2 minutes in RAM, Alt+F10 saves them, and clip-saved files the clip as
+# last 2 minutes in RAM, Ctrl+Alt+S saves them, and clip-saved files the clip as
 # Clips/<Game>/<Game>_replay_YYYY.MM.DD-HH.MM.mkv on the HD drive (modules/nixos/storage.nix),
 # continuing the folders Adrenaline made. The gsr-kms-server capability wrapper comes from
 # programs.gpu-screen-recorder in modules/nixos/gaming.nix.
@@ -130,6 +130,9 @@ let
       # rate, and CBR keeps the RAM buffer a fixed size. AV1 is encoded on the RX 7900's
       # VCN; free Resolve on Linux can't decode H.264/HEVC. Opus audio: Resolve on Linux
       # has no AAC decoder at all.
+      # RDNA3's AV1 encoder only does widths divisible by 64, so 3440 is padded to 3456
+      # with a black strip on the right (mesa#9185); crop 16 px right in Resolve.
+      # H.264/HEVC avoid it but free Resolve on Linux can't open them.
       exec gpu-screen-recorder \
         -w screen -f 60 -fm cfr \
         -k av1 -bm cbr -q 50000 \
@@ -165,7 +168,7 @@ in
   # die from it.
   programs.plasma.hotkeys.commands.save-clip = {
     name = "Save clip";
-    key = "Alt+F10";
+    key = "Ctrl+Alt+S";
     command = "systemctl --user kill --kill-whom=main --signal=SIGUSR1 clip-recorder.service";
   };
 }
