@@ -6,6 +6,7 @@
     ./desktop.nix
     ./audio.nix
     ./networking.nix
+    ./sleep.nix
     ./sunshine.nix
     ./keyd.nix
     ./users.nix
