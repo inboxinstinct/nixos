@@ -8,6 +8,7 @@
     ./ghostty.nix
     ./autostart.nix
     ./mpv.nix
+    ./davinci-resolve.nix
     ./clips.nix
     ./plasma # KDE Plasma desktop, managed by plasma-manager
   ];
