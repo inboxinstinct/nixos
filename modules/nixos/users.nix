@@ -3,6 +3,8 @@
 {
   users.users.adam = {
     isNormalUser = true;
+    # Pinned (it's what NixOS allocated) so other modules can refer to it: the NTFS mount's uid=.
+    uid = 1000;
     description = "Adam";
     extraGroups = [
       "networkmanager"
