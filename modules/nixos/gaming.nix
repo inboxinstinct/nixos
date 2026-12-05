@@ -4,6 +4,9 @@
   programs.steam.enable = true;
   programs.gamemode.enable = true;
   services.lact.enable = true; # AMD GPU fan curves / monitoring
+  # Game clips (home/adam/clips.nix). The module's setcap'd gsr-kms-server lets it capture
+  # the screen straight from KMS, with no portal prompt and less overhead than the portal.
+  programs.gpu-screen-recorder.enable = true;
 
   environment.systemPackages = with pkgs; [
     mangohud
