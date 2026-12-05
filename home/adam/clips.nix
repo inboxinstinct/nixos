@@ -105,10 +105,11 @@ let
         out="$dir/''${base}_$(printf %02d "$n").mkv" n=$((n + 1))
       done
 
-      # Video copied as is; audio decoded to PCM. Resolve on Linux imported no audio from the
-      # Opus clip (and has no AAC decoder); PCM in MKV came in as all five tracks.
+      # Video copied as is; audio re-encoded to FLAC (lossless). Resolve on Linux imported no
+      # audio from the Opus clip and has no AAC decoder; PCM in MKV logged "Failed to decode
+      # the audio samples", while FLAC in MKV imported all five tracks cleanly.
       # Also names each audio track for editors.
-      if ffmpeg -hide_banner -loglevel error -i "$file" -map 0 -c:v copy -c:a pcm_s16le \
+      if ffmpeg -hide_banner -loglevel error -i "$file" -map 0 -c:v copy -c:a flac \
           ${
             lib.concatImapStringsSep " " (
               i: t: "-metadata:s:a:${toString (i - 1)} title=${lib.escapeShellArg t.title}"
@@ -132,7 +133,7 @@ let
       # Constant quality (QP, ultra), not bitrate: at CBR 50 Mbps the AMD encoder averaged
       # ~35 Mbps and fast motion looked soft. The RAM buffer then varies, ~1-2 GB for 2 min.
       # AV1 is encoded on the RX 7900's VCN; free Resolve on Linux can't decode H.264/HEVC.
-      # Audio is recorded as Opus (small in RAM) and turned into PCM by clip-saved.
+      # Audio is recorded as Opus (small in RAM) and turned into FLAC by clip-saved.
       # RDNA3's AV1 encoder only does widths divisible by 64, so 3440 is padded to 3456
       # with a black strip on the right (mesa#9185); crop 16 px right in Resolve.
       # H.264/HEVC avoid it but free Resolve on Linux can't open them.
