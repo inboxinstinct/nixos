@@ -126,16 +126,17 @@ let
     name = "clip-recorder";
     runtimeInputs = [ gsr ];
     text = ''
-      # Constant frame rate and bitrate: Resolve handles CFR far better than variable frame
-      # rate, and CBR keeps the RAM buffer a fixed size. AV1 is encoded on the RX 7900's
-      # VCN; free Resolve on Linux can't decode H.264/HEVC. Opus audio: Resolve on Linux
-      # has no AAC decoder at all.
+      # Constant frame rate: Resolve handles CFR far better than variable frame rate.
+      # Constant quality (QP, ultra), not bitrate: at CBR 50 Mbps the AMD encoder averaged
+      # ~35 Mbps and fast motion looked soft. The RAM buffer then varies, ~1-2 GB for 2 min.
+      # AV1 is encoded on the RX 7900's VCN; free Resolve on Linux can't decode H.264/HEVC.
+      # Opus audio: Resolve on Linux has no AAC decoder at all.
       # RDNA3's AV1 encoder only does widths divisible by 64, so 3440 is padded to 3456
       # with a black strip on the right (mesa#9185); crop 16 px right in Resolve.
       # H.264/HEVC avoid it but free Resolve on Linux can't open them.
       exec gpu-screen-recorder \
         -w screen -f 60 -fm cfr \
-        -k av1 -bm cbr -q 50000 \
+        -k av1 -bm qp -q ultra \
         -c mkv -r 120 \
         ${lib.concatMapStringsSep " " (t: "-a ${lib.escapeShellArg t.source}") tracks} \
         -sc ${lib.getExe clipSaved} \
