@@ -66,12 +66,20 @@
       rows = 1;
     };
 
-    # Focus stealing prevention Medium (default Low). Low activates every new window; Medium
-    # only activates app windows backed by recent user input (an activation token). It can't
-    # stop plasmashell: KWin hands privileged clients tokens stamped with the latest input
-    # (xdgactivationv1.cpp), so Plasma's own popups are handled per widget (devicenotifier).
-    # No plasma-manager option for it; checked kwin.kcfg (Windows/FocusStealingPreventionLevel).
-    configFile.kwinrc.Windows.FocusStealingPreventionLevel = 2;
+    configFile = {
+      # Focus stealing prevention Medium (default Low). Low activates every new window; Medium
+      # only activates app windows backed by recent user input (an activation token). It can't
+      # stop plasmashell: KWin hands privileged clients tokens stamped with the latest input
+      # (xdgactivationv1.cpp), so Plasma's own popups are handled per widget (devicenotifier).
+      # No plasma-manager option for it; checked kwin.kcfg (Windows/FocusStealingPreventionLevel).
+      kwinrc.Windows.FocusStealingPreventionLevel = 2;
+
+      # Plasma enables Do Not Disturb whenever a fullscreen window has focus (default true),
+      # which held back the Clips "Clip saved" popup during games. Notifications should show
+      # over fullscreen games. No plasma-manager option; checked libnotificationmanager's
+      # donotdisturbsettings.kcfg (DoNotDisturb/WhenFullscreen).
+      plasmanotifyrc.DoNotDisturb.WhenFullscreen = false;
+    };
 
     # DaVinci Resolve opens maximized and asks for no title bar (_KDE_NET_WM_WINDOW_TYPE_OVERRIDE),
     # so there's nothing to grab to move or restore it. Forcing noborder off makes KWin
