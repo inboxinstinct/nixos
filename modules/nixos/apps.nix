@@ -33,5 +33,6 @@
     # Video editor. Its installer is fetched from Blackmagic at build time (unfree, not
     # cached). It renders on the GPU through OpenCL: see hardware.amdgpu.opencl in the host.
     davinci-resolve
+    handbrake # video transcoder (GUI `ghb` and HandBrakeCLI)
   ];
 }
