@@ -14,6 +14,7 @@
     ./home-manager.nix
     ./apps.nix
     ./gaming.nix
+    ./bakkesmod.nix
     ./ollama.nix
   ];
 }
