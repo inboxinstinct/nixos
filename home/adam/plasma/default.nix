@@ -8,8 +8,22 @@
 { pkgs, ... }:
 
 {
-  # Breeze with no tile behind dock icons (only the running/active indicator lines)
-  home.file.".local/share/plasma/desktoptheme/breeze-clean".source = ./desktoptheme/breeze-clean;
+  # Breeze with no tile behind dock icons (only the running/active indicator lines), and
+  # rounded translucent popups (./desktoptheme/rounded-dialogs.nix).
+  home.file.".local/share/plasma/desktoptheme/breeze-clean" = {
+    source = pkgs.symlinkJoin {
+      name = "breeze-clean";
+      paths = [
+        ./desktoptheme/breeze-clean
+        (pkgs.callPackage ./desktoptheme/rounded-dialogs.nix { })
+      ];
+    };
+    # KSvg caches theme images by path and mtime, and every store file has mtime 1, so an
+    # edited SVG would keep rendering from cache. Takes effect when plasmashell restarts.
+    onChange = ''
+      rm -f "$HOME/.cache/plasma_theme_breeze-clean.kcache" "$HOME/.cache/ksvg-elements"
+    '';
+  };
 
   programs.plasma = {
     enable = true;
@@ -79,6 +93,11 @@
       # over fullscreen games. No plasma-manager option; checked libnotificationmanager's
       # donotdisturbsettings.kcfg (DoNotDisturb/WhenFullscreen).
       plasmanotifyrc.DoNotDisturb.WhenFullscreen = false;
+
+      # The countdown line under a popup's header; the rounded glass popups look cleaner
+      # without it. No plasma-manager option; checked notificationsettings.kcfg
+      # (Notifications/ShowPopupTimeout).
+      plasmanotifyrc.Notifications.ShowPopupTimeout = false;
     };
 
     # DaVinci Resolve opens maximized and asks for no title bar (_KDE_NET_WM_WINDOW_TYPE_OVERRIDE),
