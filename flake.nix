@@ -34,11 +34,11 @@
       url = "github:inboxinstinct/bubbles";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # ClipCut: my clip trimmer and audio mixer. A private repo, so fetched with git over
+    # ActionAV: my clip trimmer and audio mixer. A private repo, so fetched with git over
     # HTTPS, which authenticates through the gh credential helper; `github:` would need a
     # Nix access token.
-    clipcut = {
-      url = "git+https://github.com/inboxinstinct/clipcut";
+    actionav = {
+      url = "git+https://github.com/inboxinstinct/actionav";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

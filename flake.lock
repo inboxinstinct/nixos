@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "actionav": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796631056,
+        "narHash": "sha256-dmzz69H0PVGaqvlGlWLGZAP4flNxIa1xzISs/GNjayg=",
+        "ref": "refs/heads/main",
+        "rev": "ccef2045f13140e1f094a7756955299678f82b6a",
+        "revCount": 4,
+        "type": "git",
+        "url": "https://github.com/inboxinstinct/actionav"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/inboxinstinct/actionav"
+      }
+    },
     "bubbles": {
       "inputs": {
         "nixpkgs": [
@@ -38,26 +58,6 @@
         "owner": "poeck",
         "repo": "claude-desktop-nix-flake",
         "type": "github"
-      }
-    },
-    "clipcut": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796630492,
-        "narHash": "sha256-/mpfxOG0COM+OLUe1XYXaZGNGUx3tn1fOqMt0Lo52UM=",
-        "ref": "refs/heads/main",
-        "rev": "e31b977669540958e056a286db349a1e0cfd7162",
-        "revCount": 3,
-        "type": "git",
-        "url": "https://github.com/inboxinstinct/clipcut"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/inboxinstinct/clipcut"
       }
     },
     "codex-desktop-linux": {
@@ -254,9 +254,9 @@
     },
     "root": {
       "inputs": {
+        "actionav": "actionav",
         "bubbles": "bubbles",
         "claude-desktop-nix-flake": "claude-desktop-nix-flake",
-        "clipcut": "clipcut",
         "codex-desktop-linux": "codex-desktop-linux",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
