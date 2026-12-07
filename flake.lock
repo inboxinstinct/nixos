@@ -47,11 +47,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796626757,
-        "narHash": "sha256-UO+/g1oz8JLxkoKRQnlQGyMvkvxJyP4vy5ldYEmM2Ao=",
+        "lastModified": 1796627984,
+        "narHash": "sha256-i8DLDP0LTL1vqNdwif3TzUWaEuD0krOGAv4dHngNhGM=",
         "ref": "refs/heads/main",
-        "rev": "6bce4145f488f80fee7a0029b3a452755cb10eba",
-        "revCount": 1,
+        "rev": "9fe487148e1aad63366d2b0cecd90f6934071cbb",
+        "revCount": 2,
         "type": "git",
         "url": "https://github.com/inboxinstinct/clipcut"
       },
