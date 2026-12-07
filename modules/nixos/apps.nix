@@ -34,5 +34,7 @@
     # cached). It renders on the GPU through OpenCL: see hardware.amdgpu.opencl in the host.
     davinci-resolve
     handbrake # video transcoder (GUI `ghb` and HandBrakeCLI)
+    # Trim and join game clips, mix their audio tracks, export an MP4 (flake input)
+    inputs.clipcut.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

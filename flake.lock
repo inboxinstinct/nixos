@@ -40,6 +40,26 @@
         "type": "github"
       }
     },
+    "clipcut": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796626757,
+        "narHash": "sha256-UO+/g1oz8JLxkoKRQnlQGyMvkvxJyP4vy5ldYEmM2Ao=",
+        "ref": "refs/heads/main",
+        "rev": "6bce4145f488f80fee7a0029b3a452755cb10eba",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://github.com/inboxinstinct/clipcut"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/inboxinstinct/clipcut"
+      }
+    },
     "codex-desktop-linux": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -236,6 +256,7 @@
       "inputs": {
         "bubbles": "bubbles",
         "claude-desktop-nix-flake": "claude-desktop-nix-flake",
+        "clipcut": "clipcut",
         "codex-desktop-linux": "codex-desktop-linux",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
