@@ -34,6 +34,7 @@
     # cached). It renders on the GPU through OpenCL: see hardware.amdgpu.opencl in the host.
     davinci-resolve
     handbrake # video transcoder (GUI `ghb` and HandBrakeCLI)
+    gnumeric # light spreadsheet; opens and saves CSV directly, no import dialog
     # Trim and join game clips, mix their audio tracks, export an MP4 (flake input)
     inputs.actionav.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

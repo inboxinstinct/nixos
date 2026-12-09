@@ -10,6 +10,7 @@
     ./mpv.nix
     ./davinci-resolve.nix
     ./clips.nix
+    ./default-apps.nix
     ./plasma # KDE Plasma desktop, managed by plasma-manager
   ];
 
