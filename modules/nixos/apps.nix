@@ -35,6 +35,7 @@
     davinci-resolve
     handbrake # video transcoder (GUI `ghb` and HandBrakeCLI)
     gnumeric # light spreadsheet; opens and saves CSV directly, no import dialog
+    kdePackages.filelight # disk usage map, to find what's filling a drive
     # Trim and join game clips, mix their audio tracks, export an MP4 (flake input)
     inputs.actionav.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
