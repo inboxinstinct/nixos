@@ -34,5 +34,22 @@
   fonts.packages = with pkgs; [
     inter # UI font, close to Apple's San Francisco
     jetbrains-mono
+
+    # Display fonts for mix artwork and thumbnails (wide/techno DnB look, late-night Tokyo).
+    orbitron
+    departure-mono # pixel mono, early-2000s digital look
+    major-mono-display
+    # Not cached by Hydra: the first build downloads the whole google/fonts repo,
+    # but only these families are installed.
+    (google-fonts.override {
+      fonts = [
+        "Unbounded"
+        "Syncopate"
+        "Michroma"
+        "Space Grotesk"
+        "Space Mono"
+        "Zen Kaku Gothic New"
+      ];
+    })
   ];
 }
