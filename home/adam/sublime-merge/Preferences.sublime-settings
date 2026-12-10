@@ -1,0 +1,28 @@
+{
+	// Matches the Sublime Text setup
+	"theme": "Nightfall Merge.sublime-theme",
+	"dark_theme": "Nightfall Merge.sublime-theme",
+	"light_theme": "Nightfall Merge.sublime-theme",
+	"color_scheme": "Nightfall.sublime-color-scheme",
+	"dark_color_scheme": "Nightfall.sublime-color-scheme",
+	"light_color_scheme": "Nightfall.sublime-color-scheme",
+
+	"font_face": "JetBrains Mono",
+	"font_size": 13,
+	"font_options": ["subpixel_antialias"],
+	"line_padding_top": 2,
+	"line_padding_bottom": 2,
+
+	"highlight_modified_tabs": true,
+	"hide_tab_scrolling_buttons": true,
+
+	// Fetch from remotes in the background so ahead/behind counts stay current
+	"auto_fetch": true,
+
+	// Use the git on PATH (same config, credentials and hooks as the terminal)
+	"git_binary": "system",
+
+	// Working tree: show what's in new folders straight away
+	"expand_untracked_files_by_default": true,
+	"side_bar_layout": "locations_as_column",
+}

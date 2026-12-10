@@ -1,0 +1,417 @@
+{
+    "name": "Nightfall",
+    "author": "Claude",
+    "variables": {
+        "bg": "#181b23",
+        "bg_alt": "#1e222b",
+        "bg_hi": "#262b36",
+        "selection": "#2c3245",
+        "border": "#2a2e3a",
+        "fg": "#c9cfdb",
+        "fg_dim": "#8a93a6",
+        "comment": "#5c6578",
+        "red": "#ef6b73",
+        "orange": "#f39c6b",
+        "yellow": "#e8c27a",
+        "green": "#9ece7a",
+        "teal": "#5fd4c4",
+        "cyan": "#7dcfff",
+        "blue": "#6fa8ff",
+        "purple": "#b48cff",
+        "pink": "#f28fc4"
+    },
+    "globals": {
+        "background": "var(bg)",
+        "foreground": "var(fg)",
+        "caret": "var(cyan)",
+        "block_caret": "color(var(cyan) alpha(0.6))",
+        "invisibles": "color(var(fg) alpha(0.15))",
+        "line_highlight": "#1e222b",
+        "selection": "var(selection)",
+        "selection_border": "var(selection)",
+        "inactive_selection": "color(var(selection) alpha(0.6))",
+        "misspelling": "var(red)",
+        "shadow": "color(black alpha(0.35))",
+        "active_guide": "color(var(fg) alpha(0.35))",
+        "stack_guide": "color(var(fg) alpha(0.18))",
+        "guide": "color(var(fg) alpha(0.08))",
+        "rulers": "color(var(fg) alpha(0.08))",
+        "gutter": "#13151b",
+        "gutter_foreground": "#4a5163",
+        "gutter_foreground_highlight": "var(fg_dim)",
+        "highlight": "var(yellow)",
+        "find_highlight": "var(yellow)",
+        "find_highlight_foreground": "var(bg)",
+        "brackets_options": "underline",
+        "brackets_foreground": "var(cyan)",
+        "bracket_contents_options": "underline",
+        "bracket_contents_foreground": "color(var(cyan) alpha(0.6))",
+        "tags_options": "stippled_underline",
+        "tags_foreground": "var(cyan)",
+        "accent": "var(blue)",
+        "minimap_border": "color(var(fg) alpha(0.1))",
+        "line_diff_width": "2",
+        "line_diff_added": "var(green)",
+        "line_diff_modified": "var(blue)",
+        "line_diff_deleted": "var(red)",
+        "popup_css": "html { background-color: var(bg_hi); color: var(fg); } a { color: var(cyan); }"
+    },
+    "rules": [
+        {
+            "name": "Comment",
+            "scope": "comment, punctuation.definition.comment",
+            "foreground": "var(comment)",
+            "font_style": "italic"
+        },
+        {
+            "name": "String",
+            "scope": "string",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "String escape",
+            "scope": "constant.character.escape, string.regexp",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "Interpolation",
+            "scope": "meta.interpolation, punctuation.section.interpolation",
+            "foreground": "var(fg)"
+        },
+        {
+            "name": "Number",
+            "scope": "constant.numeric",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "Language constant",
+            "scope": "constant.language",
+            "foreground": "var(orange)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Other constant",
+            "scope": "constant.other, variable.other.constant",
+            "foreground": "var(yellow)"
+        },
+        {
+            "name": "Keyword",
+            "scope": "keyword, storage.modifier",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Control keyword",
+            "scope": "keyword.control",
+            "foreground": "var(purple)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Operator",
+            "scope": "keyword.operator, punctuation.accessor",
+            "foreground": "var(cyan)"
+        },
+        {
+            "name": "Word operator",
+            "scope": "keyword.operator.word, keyword.operator.new",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Storage type",
+            "scope": "storage.type",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Function",
+            "scope": "entity.name.function, meta.function-call variable.function, support.function",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Method call",
+            "scope": "variable.function",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Class / type",
+            "scope": "entity.name.class, entity.name.type, entity.name.struct, entity.name.enum, entity.name.interface, entity.name.trait, support.class, support.type, entity.other.inherited-class",
+            "foreground": "var(yellow)"
+        },
+        {
+            "name": "Namespace",
+            "scope": "entity.name.namespace, meta.path entity.name",
+            "foreground": "var(fg_dim)"
+        },
+        {
+            "name": "Parameter",
+            "scope": "variable.parameter",
+            "foreground": "var(pink)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Language variable",
+            "scope": "variable.language",
+            "foreground": "var(red)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Property",
+            "scope": "variable.other.member, variable.other.property, meta.property-name, support.type.property-name",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "Variable",
+            "scope": "variable",
+            "foreground": "var(fg)"
+        },
+        {
+            "name": "PHP variable sigil",
+            "scope": "punctuation.definition.variable",
+            "foreground": "var(fg_dim)"
+        },
+        {
+            "name": "Decorator / annotation",
+            "scope": "meta.annotation, punctuation.definition.annotation, entity.name.function.decorator",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "Punctuation",
+            "scope": "punctuation.separator, punctuation.terminator, punctuation.section",
+            "foreground": "var(fg_dim)"
+        },
+        {
+            "name": "Tag",
+            "scope": "entity.name.tag",
+            "foreground": "var(red)"
+        },
+        {
+            "name": "Tag punctuation",
+            "scope": "punctuation.definition.tag",
+            "foreground": "var(fg_dim)"
+        },
+        {
+            "name": "Attribute",
+            "scope": "entity.other.attribute-name",
+            "foreground": "var(orange)",
+            "font_style": "italic"
+        },
+        {
+            "name": "CSS selector class/id",
+            "scope": "entity.other.attribute-name.class, entity.other.attribute-name.id",
+            "foreground": "var(yellow)",
+            "font_style": ""
+        },
+        {
+            "name": "CSS property value",
+            "scope": "support.constant.property-value, constant.other.color",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "CSS unit",
+            "scope": "keyword.other.unit",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "JSON keys",
+            "scope": "meta.mapping.key string, source.json meta.mapping.key string",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "YAML keys",
+            "scope": "entity.name.tag.yaml",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Markdown heading",
+            "scope": "markup.heading, markup.heading entity.name",
+            "foreground": "var(blue)",
+            "font_style": "bold"
+        },
+        {
+            "name": "Markdown bold",
+            "scope": "markup.bold",
+            "foreground": "var(orange)",
+            "font_style": "bold"
+        },
+        {
+            "name": "Markdown italic",
+            "scope": "markup.italic",
+            "foreground": "var(pink)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Markdown code",
+            "scope": "markup.raw",
+            "foreground": "var(teal)"
+        },
+        {
+            "name": "Markdown link",
+            "scope": "markup.underline.link",
+            "foreground": "var(cyan)",
+            "font_style": "underline"
+        },
+        {
+            "name": "Markdown quote",
+            "scope": "markup.quote",
+            "foreground": "var(fg_dim)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Markdown list",
+            "scope": "punctuation.definition.list_item",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Diff inserted",
+            "scope": "markup.inserted",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "Diff deleted",
+            "scope": "markup.deleted",
+            "foreground": "var(red)"
+        },
+        {
+            "name": "Diff changed",
+            "scope": "markup.changed",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Diff header",
+            "scope": "meta.diff.header, meta.diff.range",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Invalid",
+            "scope": "invalid",
+            "foreground": "var(bg)",
+            "background": "var(red)"
+        },
+        {
+            "name": "Deprecated",
+            "scope": "invalid.deprecated",
+            "foreground": "var(bg)",
+            "background": "var(orange)"
+        },
+        {
+            "name": "Linter error",
+            "scope": "region.redish",
+            "foreground": "var(red)"
+        },
+        {
+            "name": "Linter warning",
+            "scope": "region.orangish",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "Region yellow",
+            "scope": "region.yellowish",
+            "foreground": "var(yellow)"
+        },
+        {
+            "name": "Region green",
+            "scope": "region.greenish",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "Region cyan",
+            "scope": "region.cyanish",
+            "foreground": "var(cyan)"
+        },
+        {
+            "name": "Region blue",
+            "scope": "region.bluish",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Region purple",
+            "scope": "region.purplish",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "Region pink",
+            "scope": "region.pinkish",
+            "foreground": "var(pink)"
+        },
+        {
+            "scope": "diff.deleted",
+            "background": "color(var(red) alpha(0.13))",
+            "foreground_adjust": "l(+ 5%)"
+        },
+        {
+            "scope": "diff.deleted.char",
+            "background": "color(var(red) alpha(0.30))",
+            "foreground_adjust": "l(+ 10%)"
+        },
+        {
+            "scope": "diff.inserted",
+            "background": "color(var(green) alpha(0.11))",
+            "foreground_adjust": "l(+ 5%)"
+        },
+        {
+            "scope": "diff.inserted.char",
+            "background": "color(var(green) alpha(0.28))",
+            "foreground_adjust": "l(+ 10%)"
+        },
+        {
+            "scope": "diff.deleted.side-by-side",
+            "background": "var(bg_hi)",
+            "foreground_adjust": "l(+ 5%)"
+        },
+        {
+            "scope": "diff.inserted.side-by-side",
+            "background": "var(bg_hi)",
+            "foreground_adjust": "l(+ 5%)"
+        },
+        {
+            "scope": "diff.fill",
+            "background": "var(bg_alt)"
+        },
+        {
+            "scope": "diff.inserted.merge-left",
+            "background": "color(var(teal) alpha(0.13))",
+            "foreground_adjust": "l(+ 5%)"
+        },
+        {
+            "scope": "diff.inserted.char.merge-left",
+            "background": "color(var(teal) alpha(0.30))",
+            "foreground_adjust": "l(+ 10%)"
+        },
+        {
+            "scope": "diff.border.merge-left",
+            "background": "color(var(teal) alpha(0.5))"
+        },
+        {
+            "scope": "diff.inserted.merge-right",
+            "background": "color(var(yellow) alpha(0.12))",
+            "foreground_adjust": "l(+ 5%)"
+        },
+        {
+            "scope": "diff.inserted.char.merge-right",
+            "background": "color(var(yellow) alpha(0.30))",
+            "foreground_adjust": "l(+ 10%)"
+        },
+        {
+            "scope": "diff.border.merge-right",
+            "background": "color(var(yellow) alpha(0.5))"
+        },
+        {
+            "scope": "diff.border.merge-conflict",
+            "background": "color(var(red) alpha(0.5))"
+        },
+        {
+            "scope": "diff.border.merge-merged",
+            "background": "color(var(fg) alpha(0.3))"
+        },
+        {
+            "scope": "blame.border",
+            "background": "var(border)"
+        },
+        {
+            "scope": "blame.age-icon",
+            "foreground": "white"
+        },
+        {
+            "scope": "source.sublime-merge.preferences.git_binary",
+            "foreground": "white"
+        }
+    ]
+}

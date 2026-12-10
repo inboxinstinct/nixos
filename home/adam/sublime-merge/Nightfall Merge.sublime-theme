@@ -1,0 +1,119 @@
+{
+	// Nightfall for Sublime Merge: Merge Dark with the Nightfall palette from Sublime Text.
+	"extends": "Merge Dark.sublime-theme",
+	"variables":
+	{
+		"text-heading": "#e6eaf2",
+		"text": "#c9cfdb",
+
+		"red": "#ef6b73",
+		"orange": "#f39c6b",
+		"yellow": "#e8c27a",
+		"green": "#9ece7a",
+		"teal": "#5fd4c4",
+		"blue": "#6fa8ff",
+		"purple": "#b48cff",
+		"magenta": "#f28fc4",
+
+		"medium_gray": "#5c6578",
+		"medium_gray-dark": "#2a2e3a",
+		"medium_gray-light": "#8a93a6",
+		"dark_gray-lightest": "#101217",
+		"dark_gray-light": "#101217",
+		"dark_gray-medium": "#101217",
+		"dark_gray": "#0d0e12",
+
+		// Matches the Sublime Text sidebar / editor split
+		"side_bar_container_bg": "#0b0c10",
+		"commit_list_bg": "#101217",
+		"commit_row_bg-hover": "#171a21",
+		"header_bg": "#101217",
+		"tab_bar_bg": "#101217",
+		"repository_tab_bar_bg": "#0d0e12",
+		"welcome_bg": "#0d0e12",
+		"recent_repositories_row_bg-hover": "#1a1d25",
+		"preferences_overlay_bg": "#101217",
+		"preferences_section_table_bg": "#14161c",
+		"quick_panel_bg": "#14161c",
+		"quick_panel_row_bg": "#101217",
+		"dialog_bg": "#14161c",
+		"switch_repo_bg": "#14161c",
+		"table_of_contents_bg": "#101217",
+		"table_of_contents_row_bg": "#6fa8ff",   // selected/hovered file rows get a blue tint
+
+		// Diff: file and hunk headers stand apart from the code
+		"file_header_bg": "#1f2b42",
+		"file_header_bg-hover": "#26344f",
+		"hunk_header_bg": "#262b38",
+		"merge_helper_highlight_bg": "#232733",
+		"console_border": "#2a2e3a",
+
+		"toggle_button_bg": "#232733",
+		"toggle_button_bg-details": "#2c3245",
+		"tool_tip_bg": "#232733",
+		"tool_tip_fg": "#c9cfdb",
+		"tool_tip_border": "#2a2e3a",
+
+		"focus_highlight_color": "#6fa8ff",
+		"radio_selected": "#6fa8ff",
+		"radio_border-selected": "#6fa8ff",
+		"checkbox_selected": "#6fa8ff",
+		"checkbox_border-selected": "#6fa8ff",
+
+		// Commit graph lanes
+		"commit_edge_0": "var(blue)",
+		"commit_edge_1": "var(purple)",
+		"commit_edge_2": "var(magenta)",
+		"commit_edge_3": "var(red)",
+		"commit_edge_4": "var(yellow)",
+		"commit_edge_5": "var(teal)",
+
+		// Diff file headers
+		"dark_red": "#4a2328",
+		"dark_teal": "#1f3d3a",
+		"dark_blue": "#22324d",
+		"inserted_ann_bg": "#2a3d24",
+		"deleted_ann_bg": "#4a2328",
+		"renamed_file_inserted": "var(green)",
+		"renamed_file_deleted": "var(red)",
+
+		// Panel tabs (Commits / Files, Summary / file tabs)
+		"toggle_button_fg": "#6b7487",
+		"toggle_button_fg_selected": "#ffffff"
+	},
+	"rules":
+	[
+		// Selected panel tab: blue fill + bright label; others dim
+		{
+			"class": "tab",
+			"attributes": ["selected"],
+			"layer0.tint": "#1f2b42",
+			"layer0.opacity": 1.0
+		},
+		{
+			"class": "tab",
+			"attributes": ["hover", "!selected"],
+			"layer0.tint": "#171a21",
+			"layer0.opacity": 1.0
+		},
+		{
+			"class": "label_control",
+			"parents": [{"class": "tab"}],
+			"fg": "#6b7487"
+		},
+		{
+			"class": "label_control",
+			"parents": [{"class": "tab", "attributes": ["selected"]}],
+			"fg": "#ffffff",
+			"font.bold": true
+		},
+
+		// Checked-out branch (HEAD) in the Locations list: green + bold
+		{
+			"class": "location_bar_label",
+			"attributes": ["selected"],
+			"fg": "#9ece7a",
+			"font.bold": true
+		}
+	]
+}
