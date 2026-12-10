@@ -19,4 +19,10 @@ in
       "text/tab-separated-values" = spreadsheet;
     };
   };
+
+  # Apps that register a URL handler (Claude Desktop on a fresh profile) replace the symlink
+  # with a plain file. The backup that HM then makes collided with an older .hm-backup and
+  # failed home-manager-adam, so replace the file outright: this config is the source of truth.
+  xdg.configFile."mimeapps.list".force = true;
+  xdg.dataFile."applications/mimeapps.list".force = true;
 }
