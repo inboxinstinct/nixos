@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796885769,
-        "narHash": "sha256-aae+ee+sZ53zGTfIKr+uXudFwx+ZrSqRO2/V1VyYPL4=",
+        "lastModified": 1796886621,
+        "narHash": "sha256-exJyv59FbWc4yvVNCpxKsVTNknH6MrXA5ZEJbdJFb+Q=",
         "owner": "inboxinstinct",
         "repo": "bubbles",
-        "rev": "0ae53085d3db7814ea5b5085e72130a50d2c291d",
+        "rev": "7b1946ab689b3f79de1dbfdf62f7436611cb4b0d",
         "type": "github"
       },
       "original": {
