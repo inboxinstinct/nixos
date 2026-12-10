@@ -17,8 +17,13 @@ personal details, and no third-party files we can't redistribute (fetch them by 
    experiment that is then written into the config and verified.
 2. **Read the source before writing config.** Look up option names and semantics in the module
    source or option docs (nixpkgs, Home Manager, plasma-manager, the upstream project) and
-   study a working upstream example. Don't guess names, groups, or conventions.
-3. **Record every mistake** in the log below, with the lesson, so it isn't repeated.
+   study a working upstream example. Don't guess names, groups, or conventions. Read the
+   module's `config` section too: list every file it writes and any side effects (read-only
+   files, existing copies in `$HOME` it would replace) and tell Adam before switching.
+3. **Turn every lesson into an instruction where it will be read.** When something goes wrong,
+   write what to do (not the story of the mistake) in the narrowest place that covers it: a
+   path-scoped rule in `.claude/rules/` for lessons about particular files, a skill in
+   `.claude/skills/` for a kind of task, and this file only for what applies to every session.
 
 ## Layout: where a change belongs
 
@@ -36,6 +41,8 @@ home/adam/                Home Manager for adam, one concern per file, imported 
   shell.nix  git.nix  ssh.nix  ghostty.nix  autostart.nix  starship.toml
   plasma/                 plasma-manager config (default.nix) + its assets (desktoptheme/, wallpapers/)
 overlays/default.nix      pkgs.unstable.* (nixos-unstable) and package modifications (wine-latest)
+.claude/rules/            lessons that load only when matching files are read or edited
+.claude/skills/           task procedures that load when the task calls for them
 ```
 
 - New feature: a new file in `modules/nixos/` or `home/adam/`, added to that directory's
@@ -54,68 +61,61 @@ overlays/default.nix      pkgs.unstable.* (nixos-unstable) and package modificat
 - New flake inputs get `inputs.nixpkgs.follows = "nixpkgs"` (and `home-manager.follows`
   where relevant). Pin to a release tag when upstream has them.
 - Comments explain *why* (the problem a setting solves), not what.
+- One definition per attribute per file: merge into one attrset. `mkForce` is for overriding
+  another module, not your own file.
+- Never create files in `$HOME` that Home Manager will own; let HM create them (for
+  live-editable files, `config.lib.file.mkOutOfStoreSymlink`).
+- To disable units a package ships, set `systemd.services.<name>.enable = false` /
+  `systemd.user.<type>.<name>.enable = false` in NixOS (masks them, system and user), after
+  checking the package's `lib/systemd/system` and `share/systemd/user` for every unit.
 - Style is nixfmt (`nix fmt`); lint is statix + deadnix (config in `statix.toml`). The dev
   shell (`nix develop`, or direnv via `.envrc`) has them plus the `nixd` language server.
 - Workflow:
   1. Edit. Run `nix flake lock` if inputs changed. Then `git add -A` (flakes only see
-     tracked files).
+     tracked files). Lock before staging, or a stale `flake.lock` gets committed.
   2. `nix fmt`, then `nix flake check`. That runs format/statix/deadnix and builds the whole
-     system. Fix anything it reports before going on.
+     system. Fix anything it reports before going on. Run builds as their own command and
+     read their real tail; don't chain greps in front of them.
   3. See what the change does to the system: build into the scratchpad and diff it against
      the running one.
      `nix build .#nixosConfigurations.nixos.config.system.build.toplevel -o <scratch>/new && nix store diff-closures /run/current-system <scratch>/new`
      For refactors that should change nothing, compare derivations with
      `nix run nixpkgs#nix-diff -- <old.drv> <new.drv>` and explain every difference.
-  4. Commit. Adam runs `rebuild` (`nh os switch`, which also shows the diff), because sudo
-     needs his password. Push only when Adam asks or has approved the change working.
+  4. Commit, and check `git status` is clean. Adam runs `rebuild` (`nh os switch`, which also
+     shows the diff), because sudo needs his password.
 - Commit messages: `<scope>: <what changed>`, with scope = the module or area (`plasma`,
   `keyd`, `flake`, `home/ghostty`). The body says why, and for `nix flake update` commits,
   which inputs moved and anything notable in them.
 - Large reworks go on a branch, one logically separate change per commit, each one built.
-- No `Co-Authored-By` or other Claude attribution in commits or PRs (also turned off in
-  `.claude/settings.json`). Commits are Adam's.
-- A test build proves the config evaluates, not that it works. Verify behaviour after the
-  switch (logs, `coredumpctl`, cropped screenshots).
+- Commits are Adam's: the GitHub noreply identity in `home/adam/git.nix`, never an email from
+  session context, and no `Co-Authored-By` or other Claude attribution (also turned off in
+  `.claude/settings.json`). Ask before adding any personal detail to a repo.
+- Push only when Adam asks or has approved the change working. First run
+  `git log origin/main..HEAD` and push only the approved commits; ask about anything else.
 - Panels are owned by plasma-manager: change them in `home/adam/plasma/default.nix`, never in
   the GUI or by script.
 - Secrets: none in this repo. If one is ever needed, add sops-nix or agenix; never commit a
   plaintext secret or put one in a Nix string (the store is world-readable).
 
-## Mistake log
+## Verifying, and working safely
 
-| Mistake | Lesson |
-|---|---|
-| Set the same attribute twice in one file (`boot.loader.systemd-boot.enable`, `home.file`), which fails evaluation | One definition per attribute per file: merge into a single attrset (`//` or one `{ }`). `mkForce` is for overriding another module, not your own file. |
-| Hand-placed a symlink where Home Manager later managed the same path, and the `home-manager-adam` unit failed ("would be clobbered") | Never create files in `$HOME` that HM will own. Let HM create them; for live-editable files use `config.lib.file.mkOutOfStoreSymlink`. |
-| `git add` before `nix flake lock`, committing a stale `flake.lock` | Lock first, then stage, then build, then commit. Check `git status` is clean afterwards. |
-| Panel widget UI in `compactRepresentation` with `preferredRepresentation: compactRepresentation`: rendered nothing, and I guessed through several fixes | Panel button widgets put their UI in `fullRepresentation` with `preferredRepresentation: fullRepresentation` (like Show Desktop). Find a working upstream widget first, then debug with `console.log` and `QT_LOGGING_RULES`, not guesses. |
-| Wrote widget config to the `General` group when `application-title-bar` reads `Appearance` | Check the widget's `contents/config/main.xml` for its groups and keys. |
-| Nerd Font icons pasted through the editor came out as plain spaces | Insert private-use glyphs as raw UTF-8 bytes (`printf '\xef\x8c\x93'`) and verify with `od -c`. |
-| Complex `sed` substitutions silently matched nothing | Use the Edit tool for anything with quotes or special characters, and confirm the change landed. |
-| Took full-screen screenshots that captured private windows (Discord DMs) | Screenshot only the region needed (crop immediately) and delete the full capture. Never grab the active window blind. |
-| Gave Steam UI steps from memory ("Enable Steam Play for all titles") that no longer exist | Verify current UI or behaviour before giving steps; say when unsure. |
-| Referred to disks by `/dev/nvme0n1` names, which swapped between boots | Identify disks by label, UUID, or model (`/dev/disk/by-*`), never by kernel name. |
-| Assumed a single network wait covered login ordering, and relied on KDE session restore launching apps | Declare autostart in the config (`xdg.configFile."autostart/…"`) with explicit readiness waits; session restore is off. |
-| Masked DrKonqi with Home Manager `/dev/null` symlinks in `~/.config/systemd/user`, missing its system-level `drkonqi-coredump-processor@` (which then failed on every crash) | To disable units a package ships, set `systemd.services.<name>.enable = false` / `systemd.user.<type>.<name>.enable = false` in NixOS: it masks them properly, system and user. Check `lib/systemd/system` and `share/systemd/user` in the package for every unit before deciding. |
-| Autostart waited for the network, then for the `org.kde.StatusNotifierWatcher` name. kded owns that before plasmashell exists, so Discord still started minimized with no tray and segfaulted | Tray apps at login wait for the network and the tray *host*: `IsStatusNotifierHostRegistered` on the watcher is `true`. Put multi-step waits in a `pkgs.writeShellApplication` (shellchecked at build), not inline `sh -c` in `Exec=`. |
-| Read `coredumpctl list` times as crash times and concluded Discord ran ~1 min | The list shows when the dump was *stored*; large dumps take a minute. The crash time is `Timestamp:` in `coredumpctl info <pid>`. |
-| `pgrep -f Discord-wrapped` matched my own shell command, so I reported Discord "running" when it had crashed | Use `pgrep -x <comm>` (exact process name) or check the unit with `systemctl --user status`. |
-| `pgrep -x Discord` found nothing, so I twice told Adam Discord was closed while it ran (Nix wraps it as `.Discord-wrapped`), and he cleared its cache under a live process | Get the real comm first (`ps -eo pid,comm`, it's cut to 15 chars) before trusting an empty `pgrep -x`; Nix-wrapped binaries are `.<name>-wrapped`. |
-| Read `${PIPESTATUS[0]}` after an `&&` chain had already stopped at a failing `grep`, and reported a build failure that never ran | Run the build as its own command and show its real tail; don't chain verification greps in front of it. |
-| keyd bound Ctrl+middle-click to `M-g` (no Ctrl), so keyd had to drop the held Ctrl mid-chord; it raced with KWin and the bind worked only sometimes | In a keyd modifier layer, emit chords that *keep* that modifier (`C-M-g`) and bind that chord in KWin, instead of outputs that need the held key released. |
-| Gave "open the Sunshine web UI" as the step after `rebuild`; it refused to connect because the new user unit (`WantedBy=graphical-session.target`) hadn't started | `nh os switch` doesn't start *new* user units in the running session; they start at next login. After adding one, start it once with `systemctl --user start <unit>` and check it's listening before giving next steps. |
-| Screen stuck at KWin `dimming to 30%` after resume; told Adam `systemctl --user restart plasma-powerdevil` would fix it. It didn't: the dimming multiplier lives in KWin's output state, and a fresh PowerDevil assumes it's undimmed so never resets it | Find out which process holds the state before giving a fix (here, `kscreen-doctor -o` → libkscreen `output->dimming()` → KWin), and re-check the value after the fix before calling it done. |
-| Made `mac-audio on/off` call `roc-vad device enable/disable` on the Mac without ever running those commands. Their first use hung the roc-vad driver inside coreaudiod, froze the Mac's audio, and the Roc bridge was abandoned | Run every command a toggle or script uses, in both directions and more than once, before handing it over. Be most careful with anything that touches another machine's audio, drivers, or system services, which Adam then has to recover by hand. |
-| Ran `qdbus org.kde.Shutdown /Shutdown` just to list its methods. That D-Bus-activated an idle plasma-shutdown, and every later Log Out quit with "org.kde.Shutdown already registered" | Calling or introspecting a D-Bus name starts it if it's activatable. To inspect a service, read its interface XML or `.service` file, or check `busctl --user list --activatable`; only call names that are already running (`busctl --user status <name>` doesn't activate). |
-| `nix flake check` format check passed, but only because nothing needed rewriting: nixfmt fails writing temp files into the read-only store, so a misformatted file failed with "permission denied", not a diff | Before trusting a check, make it fail on purpose and confirm it fails *for the right reason*. Run sandboxed formatters on a writable copy of `${self}`. |
-| Git identity was set to the work email (the Claude account email in session context) instead of Adam's GitHub identity; it went into every commit of this repo and Bubbles and had to be purged with `git filter-repo` | Never take an email from session context for git or any config. Commits use the GitHub noreply address in `home/adam/git.nix`; ask before adding any personal detail (email, IP, real name) to a repo. |
-| Raised KWin focus stealing prevention to fix a Plasma popup stealing focus from a game, without reading how KWin treats plasmashell (it grants privileged clients always-valid activation tokens, so no level stops it). Also assumed `rebuild` makes KWin reload kwinrc; it didn't, so Adam's test still ran on the old level | Read the whole activation path in the source (including exemptions for privileged clients) before proposing a fix. After a config change to a running service, check its *live* value (e.g. KWin `supportInformation`) before asking Adam to test. |
-| Wrote `DEVTYPE=="usb_device"` in a udev rule; the build's `udevadm verify` rejected it ("Invalid key") | `DEVTYPE` is a property, matched as `ENV{DEVTYPE}`; only `KERNEL`, `SUBSYSTEM`, `DRIVER`, `ATTR{}` etc. are bare keys. Check `man udev` for match keys. |
-| Added a plasma-manager `hotkeys.commands` shortcut and told Adam to test it after `rebuild`; it did nothing (the key went to the game). The running kglobalaccel (inside KWin) only loads new `.desktop` shortcut components at login, though `kglobalshortcutsrc` already had the entry | After adding a global shortcut, check it's live before handing it over: `busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel allComponents` must list the component. If it doesn't, Adam needs to log out and back in. |
-| Committed PCM-in-MKV clip audio because Resolve showed five audio tracks; Resolve's log said it couldn't decode a single sample (FLAC worked) | A track appearing in an app isn't proof it decodes. Check the app's own log (`~/.local/share/DaVinciResolve/logs/ResolveDebug.txt` for Resolve) for each candidate before choosing a format. |
-| Started BakkesMod with `protontricks-launch` beside a running Proton game, assuming it would join the game's wineserver. The game's wineserver lives in Steam's pressure-vessel container (its own `/tmp`), so BakkesMod got a second server and never saw the game | A Windows helper that must see a Proton game's processes has to start inside the game's own Proton session (a `.bat` run in place of the game exe), not from outside it. Check the wineserver socket under `/tmp/.wine-$UID` before assuming two Wine programs share one. |
-| Asked to push my popup commit, I ran `git push` without looking at the branch first; it also published a later `apps: add ClipCut` commit from elsewhere that Adam hadn't approved for pushing | Before pushing, run `git log origin/main..HEAD` and push only the commits Adam approved. If anything else is there, ask first (or push just mine with `git push origin <sha>:main` when it comes first). |
-| Over SSH to the Mac, ran `osascript` asking System Events for login items. That needs an Automation (TCC) permission, so it hung on an on-screen prompt and left a stuck process on the Mac. Then I told Adam I had logged it here when I hadn't | On another machine, run only read-only commands that need no permission prompt (`ps`, `lsof`, `ls`, `defaults read`); never AppleScript/System Events over SSH. Clean up any process I leave behind. Only report an edit or commit after running it and seeing it land. |
-| Wrote `xdg.mimeApps` config before reading the Home Manager module; only checked the source after Adam asked. It also writes `~/.local/share/applications/mimeapps.list` and makes both files read-only, which I hadn't checked for existing files or told him | Read the module's `config` section before writing options, not just the option names: list every file it creates, check `$HOME` for existing copies (and leftover `.hm-backup`s), and state side effects such as read-only files up front. |
-| Overrode a package with `overrideAttrs (finalAttrs: { version = …; src = fetchurl { url = "…${finalAttrs.version}…"; }; })`. The one-argument form gets the *previous* attributes, so the URL kept the old version and the build failed on a hash mismatch | To refer to the overridden values, use the two-argument form `overrideAttrs (finalAttrs: prevAttrs: { … })`. The one-argument form's argument is the old attrs. |
-| Test-launched Claude Desktop twice to check a new build and said it "started normally" from its own log alone. Each launch ran `plasmashell --version` without a display, which aborted and left a plasmashell coredump; when I found them later I folded them into an existing pattern and didn't say two were mine. The test windows also appeared on Adam's desktop without warning | After running anything as a test, check `coredumpctl list --since` and the journal for its whole run, not just its own output. Say plainly which crashes or side effects my own actions caused. Warn Adam before anything opens on his screen. |
+- A test build proves the config evaluates, not that it works. After a switch, confirm the
+  *live* state before asking Adam to test: running services don't always reload config, and
+  new user units, shortcuts and session settings may only apply at next login. The
+  `verify-live-change` skill has the checks.
+- Before trusting a check, make it fail on purpose and confirm it fails for the right reason.
+- After running anything as a test, check `coredumpctl list --since <start>` and the journal
+  for the whole run, not just its own output. Say plainly which crashes or side effects my
+  own actions caused. Warn Adam before anything opens on his screen.
+- Don't call or introspect a D-Bus name to learn about it: that starts it if it's
+  activatable. Read its interface XML or `.service` file instead.
+- Screenshots: only the region needed, cropped immediately; delete any full capture. Never
+  grab the active window blind (private windows).
+- Run every command a script or toggle uses, in both directions and more than once, before
+  handing it over.
+- On another machine (the Mac, `ssh mac`): only read-only commands that need no permission
+  prompt (`ps`, `lsof`, `ls`, `defaults read`). Never AppleScript or System Events over SSH,
+  and never touch its drivers, audio or system services. Clean up any process left behind.
+- Verify UI steps and app behaviour before giving them; say when unsure.
+- Report an edit, commit or fix only after running it and seeing it land.
+- Use the Edit tool for any substitution with quotes or special characters, not `sed`.
