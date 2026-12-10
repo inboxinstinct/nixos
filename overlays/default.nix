@@ -24,5 +24,33 @@
         hash = "sha256-8XLpwb5z6GIFferh8OA86VkZmGxd+KGOHAgpw0hjye4=";
       };
     });
+
+    # The claude-desktop flake stopped updating at 2.9939.4, too old for remote sessions to
+    # open from the Mac. Same packaging, pointed at the current .deb from Anthropic's apt repo
+    # (version and SHA256 from dists/stable/main/binary-amd64/Packages). programs.claude-desktop
+    # picks this up as its default package. Drop it once the flake catches up.
+    claude-desktop =
+      (final.callPackage "${inputs.claude-desktop-nix-flake}/pkgs/claude-desktop" { }).overrideAttrs
+        (
+          finalAttrs: prevAttrs: {
+            version = "18.57950.2";
+            src = prev.fetchurl {
+              url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${finalAttrs.version}_amd64.deb";
+              hash = "sha256-3kJgefRGIEh9FZs2jTEp69a9iNl1bvnc60EEiW27uPQ=";
+            };
+            # New since 2.x, per the .deb's Depends/Recommends: claude-native links libpipewire,
+            # and the sandbox runs bubblewrap, socat and ssh.
+            buildInputs = prevAttrs.buildInputs ++ [ final.pipewire ];
+            preFixup = prevAttrs.preFixup + ''
+              gappsWrapperArgs+=(--suffix PATH : ${
+                final.lib.makeBinPath [
+                  final.bubblewrap
+                  final.socat
+                  final.openssh
+                ]
+              })
+            '';
+          }
+        );
   };
 }
