@@ -15,6 +15,7 @@
     ./apps.nix
     ./gaming.nix
     ./bakkesmod.nix
+    ./captureage.nix
     ./ollama.nix
   ];
 }

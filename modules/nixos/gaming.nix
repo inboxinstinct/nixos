@@ -1,7 +1,12 @@
 { pkgs, ... }:
 
 {
-  programs.steam.enable = true;
+  programs.steam = {
+    enable = true;
+    # protontricks-launch runs Windows companion tools (e.g. CaptureAge for AoE2) inside a
+    # game's own Proton prefix, so they share its wineserver and can see the running game.
+    protontricks.enable = true;
+  };
   programs.gamemode.enable = true;
   services.lact.enable = true; # AMD GPU fan curves / monitoring
   # Game clips (home/adam/clips.nix). The module's setcap'd gsr-kms-server lets it capture
