@@ -10,9 +10,12 @@ let
   # inside Steam's pressure-vessel container: started from outside it gets its own server and
   # never sees the game. Running this batch file in place of the game starts both inside
   # Proton's session. %1 is the game's Windows path.
+  # --in-process-gpu: Chromium's separate GPU process can't create a D3D11 swap chain for a
+  # window owned by another process under Wine, so it falls back to software compositing and
+  # the game view (a shared GPU texture) stays grey. github.com/aoe2ct/cade-linux-installer/issues/3
   launchBat = pkgs.writeText "aoe2-captureage.bat" ''
     @echo off
-    start "" "C:\users\steamuser\AppData\Local\Programs\CaptureAge\CaptureAge.exe"
+    start "" "C:\users\steamuser\AppData\Local\Programs\CaptureAge\CaptureAge.exe" --in-process-gpu
     cd /d "%~dp1"
     %*
     taskkill /f /im CaptureAge.exe >nul 2>&1
