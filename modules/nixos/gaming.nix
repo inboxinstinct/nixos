@@ -18,5 +18,9 @@
     protonup-qt
     wine-latest # Wine dev release built from source (overlays/default.nix); WoW64, runs 32-bit apps too
     unstable.winetricks
+    # Native Path of Building / Path of Building 2 (PoE build planner). Unstable: it downloads
+    # PoB's latest Lua code at startup, and 0.3.x added the gzip inflate/deflate and LuaJIT
+    # script-header fixes that current PoB code needs (stable is 0.2.18).
+    unstable.rusty-path-of-building
   ];
 }
