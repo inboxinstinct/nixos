@@ -23,6 +23,9 @@
     # module downloads 2.7.0, so H.264 streams from others never decode (black screen).
     # 1.0.168 expects 2.7.0 and pins its modules in the store, so they can't drift again.
     unstable.discord
+    # Shows who's talking in a Discord voice channel. Discord's own overlay doesn't exist on
+    # Linux; this draws a Wayland layer-shell surface, so it stays above games and windows.
+    discover-overlay
     # iMessage via the Mac's BlueBubbles Server, over Tailscale (flake input)
     inputs.bubbles.packages.${pkgs.stdenv.hostPlatform.system}.default
     spotify

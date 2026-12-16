@@ -38,5 +38,8 @@ in
 {
   xdg.configFile =
     autostart "Steam" "steam" "steam -silent"
-    // autostart "Discord" "discord" "Discord --start-minimized";
+    // autostart "Discord" "discord" "Discord --start-minimized"
+    # Leave the "autostart" toggle in Discover's settings off: it would link a second
+    # entry (discover_overlay.desktop) into this directory.
+    // autostart "Discover" "discover-overlay" "discover-overlay";
 }
