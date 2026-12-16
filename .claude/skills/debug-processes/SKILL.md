@@ -34,6 +34,11 @@ description: Reliable ways to tell whether an app is running, when and why it cr
   after 2 s), then `od -An -v -td2 -w2 f.raw | awk '{v=$1<0?-$1:$1; if(v>m)m=v} END{print m+0}'`,
   and delete the file. Pass `-P '{ stream.capture.sink = true }'` to read a sink's monitor. Leave it
   off for a source (mic): with it set, a live mic reads 0. Peak 0 means digital silence.
+- A stream that is linked and reads 100% in `wpctl get-volume` can still be silent: wpctl shows
+  `channelVolumes`, not the master `volume` prop. Read both with `pw-cli e <id> Props`. WirePlumber
+  restores both per `application.name` from `~/.local/state/wireplumber/stream-properties`, and
+  every Electron app's playback is named `Chromium`. Fix a live stream with
+  `pw-cli s <id> Props '{ volume: 1.0 }'`; WirePlumber saves the new value.
 - A throwaway `--user-data-dir` doesn't isolate an app from the rest of `$HOME`. On a fresh
   profile apps register themselves as URL handlers, and Claude Desktop replaced Home Manager's
   `~/.config/mimeapps.list` link with a plain file. Before a test launch, note the state of
