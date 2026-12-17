@@ -24,14 +24,15 @@ let
         font = "Inter SemiBold 10";
         fg_col = rgba 1.0 1.0 1.0 0.9; # name
         fg_hi_col = rgba 1.0 1.0 1.0 1.0; # name while talking
-        bg_col = hud 0.55; # name background
-        hi_col = hud 0.8; # name background while talking
-        mt_bg_col = hud 0.55;
+        bg_col = hud 0.42; # name background
+        hi_col = hud 0.7; # name background while talking
+        mt_bg_col = hud 0.42;
         tk_col = rgba 0.19 0.82 0.35 1.0; # talking ring: macOS systemGreen
         mt_col = rgba 1.0 0.27 0.23 1.0; # mute icon: macOS systemRed
         bo_col = rgba 0.0 0.0 0.0 0.0;
         avatar_bg_col = rgba 0.0 0.0 0.0 0.0;
         square_avatar = false;
+        icon_transparency = 0.75; # avatar opacity, despite the name (1.0 = opaque)
         fancy_border = true;
         border_width = 2;
         avatar_size = 32;
