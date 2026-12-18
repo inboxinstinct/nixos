@@ -12,6 +12,9 @@
     };
   };
 
+  # Our own packages (pkgs/), as pkgs.<name>
+  additions = final: _prev: import ../pkgs final;
+
   modifications = final: prev: {
     # Wine dev release, built from source: nixos-unstable's 11.21 package pointed at
     # the official 11.22 tarball (same Gecko 2.47.4 / Mono 11.3.0 add-ons as 11.21).

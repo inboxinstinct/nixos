@@ -14,6 +14,7 @@
     ./home-manager.nix
     ./apps.nix
     ./gaming.nix
+    ./poe-key-overlay.nix
     ./bakkesmod.nix
     ./captureage.nix
     ./ollama.nix

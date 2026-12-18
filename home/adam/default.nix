@@ -11,6 +11,7 @@
     ./davinci-resolve.nix
     ./clips.nix
     ./discover.nix
+    ./poe-key-overlay.nix
     ./default-apps.nix
     ./sublime-merge.nix
     ./portal-permissions.nix
