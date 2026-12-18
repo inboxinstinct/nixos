@@ -28,6 +28,8 @@
     discover-overlay
     # iMessage via the Mac's BlueBubbles Server, over Tailscale (flake input)
     inputs.bubbles.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # The nixpkgs freefall package is a Dell laptop utility.
+    inputs.freefall.packages.${pkgs.stdenv.hostPlatform.system}.default
     spotify
     zed-editor
     sublime-merge # git GUI

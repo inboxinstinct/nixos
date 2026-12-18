@@ -29,6 +29,11 @@
       url = "github:ilysenko/codex-desktop-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Unofficial Skydive client, pinned to the release reviewed for desktop use.
+    freefall = {
+      url = "github:colonelpanic8/freefall/v0.12.8";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Bubbles: my iMessage client for the Mac's BlueBubbles Server (github.com/inboxinstinct/bubbles)
     bubbles = {
       url = "github:inboxinstinct/bubbles";
