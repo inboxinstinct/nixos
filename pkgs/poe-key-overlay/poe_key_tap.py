@@ -10,6 +10,7 @@ systemd starts it on the first connection to its socket (poe-key-tap.socket) and
 listening socket as fd 3; it exits once no overlay has been connected for IDLE_EXIT seconds.
 """
 
+import glob
 import os
 import select
 import socket
@@ -45,7 +46,9 @@ def open_devices(current):
     """Open every device that can emit one of KEYS; keep ones already open. Devices that keyd
     grabs deliver nothing to us, so their keys arrive once, through keyd's virtual devices."""
     found = {}
-    for path in evdev.list_devices():
+    # Not evdev.list_devices(): it skips devices we can't also write to, and this service
+    # deliberately only has read access.
+    for path in sorted(glob.glob("/dev/input/event*")):
         if path in current:
             found[path] = current.pop(path)
             continue
