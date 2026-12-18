@@ -36,10 +36,10 @@
       (final.callPackage "${inputs.claude-desktop-nix-flake}/pkgs/claude-desktop" { }).overrideAttrs
         (
           finalAttrs: prevAttrs: {
-            version = "18.57950.2";
+            version = "19.39161.1";
             src = prev.fetchurl {
               url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${finalAttrs.version}_amd64.deb";
-              hash = "sha256-3kJgefRGIEh9FZs2jTEp69a9iNl1bvnc60EEiW27uPQ=";
+              hash = "sha256-/ICku73BrZgpDxlpYZMhtU+vGdMJ29HsSZbxfVKPRkw=";
             };
             # New since 2.x, per the .deb's Depends/Recommends: claude-native links libpipewire,
             # and the sandbox runs bubblewrap, socat and ssh.
