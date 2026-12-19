@@ -18,6 +18,7 @@
     ./claude-code.nix
     ./computer-use.nix
     ./davinci-resolve-mcp.nix
+    ./kdenlive.nix
     ./plasma # KDE Plasma desktop, managed by plasma-manager
   ];
 

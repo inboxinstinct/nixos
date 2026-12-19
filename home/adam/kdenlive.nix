@@ -1,0 +1,58 @@
+# Kdenlive, with its AI features ready without its own installer: Whisper speech-to-text
+# (subtitles, transcript editing), SeamlessM4T translation, and SAM2 object masks.
+#
+# Kdenlive normally pip-installs these at runtime into ~/.local/share/kdenlive/venv (and
+# venv-sam for SAM2), and only offers CUDA PyTorch. It only checks that venv/bin/python3 and pip3 exist and that every package
+# its requirements files name is installed (data/scripts/checkpackages.py), so a Nix-built
+# Python environment linked there counts as installed. Its PyTorch is the ROCm build, so the
+# models run on the RX 7900; PyTorch's ROCm backend answers to torch.cuda, which is what
+# Kdenlive's scripts ask for. Model weights are still downloaded by Kdenlive on first use.
+{ pkgs, ... }:
+
+let
+  # Its SAM2 requirement is named "SAM-2" in a comment (the package is fetched by URL), and
+  # the check looks that name up among installed packages; nixpkgs' sam2 registers as "sam2".
+  kdenlive = pkgs.kdePackages.kdenlive.overrideAttrs (prevAttrs: {
+    postPatch = (prevAttrs.postPatch or "") + ''
+      substituteInPlace data/scripts/automask/requirements-sam.txt \
+        --replace-fail '# SAM-2' '# sam2'
+    '';
+  });
+
+  # The same override nixpkgs' torchWithRocm makes, applied to the whole set so Whisper,
+  # SAM2 and torchvision use it too. All of it is in the binary cache.
+  python = pkgs.python3.override {
+    self = python;
+    packageOverrides = final: prev: {
+      torch = prev.torch.override {
+        triton = final.triton-no-cuda;
+        rocmSupport = true;
+        cudaSupport = false;
+      };
+    };
+  };
+
+  aiEnv = python.withPackages (ps: [
+    ps.pip # Kdenlive refuses a venv without pip3
+    # scripts/whisper/requirements-whisper.txt
+    ps.openai-whisper
+    ps.srt
+    # scripts/whisper/requirements-seamless.txt (translation)
+    ps.sentencepiece
+    ps.protobuf
+    ps.transformers
+    # scripts/automask/requirements-sam.txt
+    ps.sam2
+    ps.opencv-python
+    ps.torch
+    ps.torchvision
+  ]);
+in
+{
+  home.packages = [ kdenlive ];
+
+  # Speech-to-text uses venv, object masks venv-sam (SamInterface::getVenvPath). One
+  # environment serves both.
+  xdg.dataFile."kdenlive/venv".source = aiEnv;
+  xdg.dataFile."kdenlive/venv-sam".source = aiEnv;
+}
