@@ -76,8 +76,27 @@ in
   # Run Whisper and SAM2 on the RX 7900 XT (default "cpu"). The value is the torch device
   # Kdenlive's checkgpu.py lists: cuda:0 is the 7900 XT, cuda:1 the 7900X's iGPU. Read from
   # kdenlivesettings.kcfg (speech/whisperDevice, samDevice) and what the Plugins page writes.
-  programs.plasma.configFile.kdenliverc.speech = {
-    whisperDevice = "cuda:0";
-    samDevice = "cuda:0";
+  programs.plasma.configFile.kdenliverc = {
+    speech = {
+      whisperDevice = "cuda:0";
+      samDevice = "cuda:0";
+    };
+
+    # New projects make proxy clips for anything wider than 1000 px. The AV1 game clips have a
+    # keyframe every 2 s and Kdenlive decodes AV1 on the CPU (MLT gets dav1d, which has no
+    # VA-API path), so every scrub decoded up to 120 frames. Proxies are all-intra H.264, made
+    # on the GPU, with every audio stream kept; renders still use the originals. The command is
+    # Kdenlive's x264-vaapi-scale profile (data/encodingprofiles.rc) minus its trailing
+    # hwupload, which fails on frames that scale_vaapi already left on the GPU ("A hardware
+    # device reference is required"). Measured: 3.6 s per 20 s of a 3456x1440 AV1 clip. 1280
+    # wide rather than the default 640, so a vertical crop of a proxy is sharp enough to edit.
+    project = {
+      enableproxy = true;
+      generateproxy = true;
+      proxyminsize = 1000;
+      proxyscale = 1280;
+      proxyparams = "-hwaccel vaapi -hwaccel_output_format vaapi -i -vf scale_vaapi=w=%width:h=-2:format=nv12 -vsync 1 -c:v h264_vaapi -g 1 -bf 0 -qp 26 -c:a aac -ab 128k";
+      proxyextension = "mov";
+    };
   };
 }
