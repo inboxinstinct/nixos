@@ -55,4 +55,12 @@ in
   # environment serves both.
   xdg.dataFile."kdenlive/venv".source = aiEnv;
   xdg.dataFile."kdenlive/venv-sam".source = aiEnv;
+
+  # Run Whisper and SAM2 on the RX 7900 XT (default "cpu"). The value is the torch device
+  # Kdenlive's checkgpu.py lists: cuda:0 is the 7900 XT, cuda:1 the 7900X's iGPU. Read from
+  # kdenlivesettings.kcfg (speech/whisperDevice, samDevice) and what the Plugins page writes.
+  programs.plasma.configFile.kdenliverc.speech = {
+    whisperDevice = "cuda:0";
+    samDevice = "cuda:0";
+  };
 }
