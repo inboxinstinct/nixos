@@ -17,6 +17,7 @@
     ./portal-permissions.nix
     ./claude-code.nix
     ./computer-use.nix
+    ./davinci-resolve-mcp.nix
     ./plasma # KDE Plasma desktop, managed by plasma-manager
   ];
 

@@ -37,6 +37,8 @@
     kdePackages.krdc # view the Mac over its built-in Screen Sharing (VNC)
     # Video editor. Its installer is fetched from Blackmagic at build time (unfree, not
     # cached). It renders on the GPU through OpenCL: see hardware.amdgpu.opencl in the host.
+    # Stay on free 21.0.x or older: 21.1 moved Python scripting to Studio, which ends the
+    # Resolve MCP bridge (home/adam/davinci-resolve-mcp.nix).
     davinci-resolve
     handbrake # video transcoder (GUI `ghb` and HandBrakeCLI)
     gnumeric # light spreadsheet; opens and saves CSV directly, no import dialog
