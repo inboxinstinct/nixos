@@ -56,6 +56,23 @@ in
   xdg.dataFile."kdenlive/venv".source = aiEnv;
   xdg.dataFile."kdenlive/venv-sam".source = aiEnv;
 
+  # Vertical 1440x2560 at 60 fps, for TikToks cut from the 3456x1440 game clips (their height
+  # is 1440). MLT's largest vertical profile is vertical_hd_60 (1080x1920); this is that
+  # profile scaled up. Kdenlive lists custom profiles from here (ProfileRepository).
+  xdg.dataFile."kdenlive/profiles/vertical_1440p_60".text = ''
+    description=Vertical 1440p 60 fps
+    frame_rate_num=60
+    frame_rate_den=1
+    width=1440
+    height=2560
+    progressive=1
+    sample_aspect_num=1
+    sample_aspect_den=1
+    display_aspect_num=9
+    display_aspect_den=16
+    colorspace=709
+  '';
+
   # Run Whisper and SAM2 on the RX 7900 XT (default "cpu"). The value is the torch device
   # Kdenlive's checkgpu.py lists: cuda:0 is the 7900 XT, cuda:1 the 7900X's iGPU. Read from
   # kdenlivesettings.kcfg (speech/whisperDevice, samDevice) and what the Plugins page writes.
