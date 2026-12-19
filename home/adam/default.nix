@@ -15,6 +15,8 @@
     ./default-apps.nix
     ./sublime-merge.nix
     ./portal-permissions.nix
+    ./claude-code.nix
+    ./computer-use.nix
     ./plasma # KDE Plasma desktop, managed by plasma-manager
   ];
 

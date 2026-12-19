@@ -18,5 +18,6 @@
     ./bakkesmod.nix
     ./captureage.nix
     ./ollama.nix
+    ./computer-use.nix
   ];
 }

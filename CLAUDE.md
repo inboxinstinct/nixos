@@ -39,6 +39,7 @@ modules/nixos/            system features, one concern per file, all imported by
   ollama.nix  locale.nix  users.nix  home-manager.nix (HM wiring, sharedModules)
 home/adam/                Home Manager for adam, one concern per file, imported by default.nix
   shell.nix  git.nix  ssh.nix  ghostty.nix  autostart.nix  starship.toml
+  claude-code.nix         Claude Code skills and MCP servers (claudeCode.userMcpServers)
   plasma/                 plasma-manager config (default.nix) + its assets (desktoptheme/, wallpapers/)
 overlays/default.nix      pkgs.unstable.* (nixos-unstable) and package modifications (wine-latest)
 .claude/rules/            lessons that load only when matching files are read or edited
