@@ -73,6 +73,22 @@ in
     colorspace=709
   '';
 
+  # 4:3 at the clips' full 1440-line height: zooming a 3456x1440 clip to fill it keeps
+  # native pixels, and TikTok letterboxes it itself.
+  xdg.dataFile."kdenlive/profiles/landscape_4x3_1440p_60".text = ''
+    description=4:3 1440p 60 fps
+    frame_rate_num=60
+    frame_rate_den=1
+    width=1920
+    height=1440
+    progressive=1
+    sample_aspect_num=1
+    sample_aspect_den=1
+    display_aspect_num=4
+    display_aspect_den=3
+    colorspace=709
+  '';
+
   # Run Whisper and SAM2 on the RX 7900 XT (default "cpu"). The value is the torch device
   # Kdenlive's checkgpu.py lists: cuda:0 is the 7900 XT, cuda:1 the 7900X's iGPU. Read from
   # kdenlivesettings.kcfg (speech/whisperDevice, samDevice) and what the Plugins page writes.
